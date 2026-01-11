@@ -1,5 +1,5 @@
-use mpl_core_candy_machine_core::constants::MPL_TOKEN_AUTH_RULES_PROGRAM;
-use mpl_token_metadata::{
+use tpl_core_candy_machine_core::constants::TPL_TOKEN_AUTH_RULES_PROGRAM;
+use tpl_token_metadata::{
     accounts::{MasterEdition, Metadata, TokenRecord},
     instructions::TransferV1CpiBuilder,
     types::{ProgrammableConfig, TokenStandard},
@@ -18,8 +18,8 @@ use crate::{state::GuardType, utils::assert_keys_equal};
 ///   2. `[]` Mint account of the NFT.
 ///   3. `[]` Account to receive the NFT.
 ///   4. `[writeable]` Destination PDA key (seeds [destination pubkey, token program id, nft mint pubkey]).
-///   5. `[]` spl-associate-token program ID.
-///   6. `[]` SPL token program.
+///   5. `[]` tpl-associate-token program ID.
+///   6. `[]` TPL token program.
 ///   7. `[]` Token Metadata program.
 ///   8. `[]` Master edition (pNFT)
 ///   9. `[writable]` Owner token record (pNFT)
@@ -32,7 +32,7 @@ pub struct NftPayment {
     pub destination: Pubkey,
 }
 
-impl Guard for NftPayment {
+itpl Guard for NftPayment {
     fn size() -> usize {
         32   // required_collection
         + 32 // destination
@@ -43,7 +43,7 @@ impl Guard for NftPayment {
     }
 }
 
-impl Condition for NftPayment {
+itpl Condition for NftPayment {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -82,17 +82,17 @@ impl Condition for NftPayment {
         let (ata, _) = Pubkey::find_program_address(
             &[
                 destination.key.as_ref(),
-                spl_token::ID.as_ref(),
+                tpl_token::ID.as_ref(),
                 nft_mint.key.as_ref(),
             ],
             &spl_associated_token_account::ID,
         );
 
         assert_keys_equal(destination_ata.key, &ata)?;
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, index + 6)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, index + 6)?;
         let token_metadata_program = try_get_account_info(ctx.accounts.remaining, index + 7)?;
-        assert_keys_equal(spl_token_program.key, &spl_token::ID)?;
-        assert_keys_equal(token_metadata_program.key, &mpl_token_metadata::ID)?;
+        assert_keys_equal(tpl_token_program.key, &tpl_token::ID)?;
+        assert_keys_equal(token_metadata_program.key, &tpl_token_metadata::ID)?;
         ctx.account_cursor += 2;
         if matches!(
             metadata.token_standard,
@@ -119,7 +119,7 @@ impl Condition for NftPayment {
             }) = metadata.programmable_config
             {
                 let auth_rules_program = try_get_account_info(ctx.accounts.remaining, index + 11)?;
-                assert_keys_equal(auth_rules_program.key, &MPL_TOKEN_AUTH_RULES_PROGRAM)?;
+                assert_keys_equal(auth_rules_program.key, &TPL_TOKEN_AUTH_RULES_PROGRAM)?;
 
                 let auth_rules = try_get_account_info(ctx.accounts.remaining, index + 12)?;
                 assert_keys_equal(&rule_set, auth_rules.key)?;
@@ -146,11 +146,11 @@ impl Condition for NftPayment {
         let destination = try_get_account_info(ctx.accounts.remaining, index + 3)?;
         let destination_ata = try_get_account_info(ctx.accounts.remaining, index + 4)?;
         let spl_ata_program = try_get_account_info(ctx.accounts.remaining, index + 5)?;
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, index + 6)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, index + 6)?;
         let _token_metadata_program = try_get_account_info(ctx.accounts.remaining, index + 7)?;
 
-        let spl_token_info = spl_token_program.to_account_info();
-        let token_metadata_info = spl_token_program.to_account_info();
+        let tpl_token_info = tpl_token_program.to_account_info();
+        let token_metadata_info = tpl_token_program.to_account_info();
 
         let mut transfer_cpi = TransferV1CpiBuilder::new(&token_metadata_info);
         transfer_cpi
@@ -164,7 +164,7 @@ impl Condition for NftPayment {
             .payer(&ctx.accounts.payer)
             .system_program(&ctx.accounts.system_program)
             .sysvar_instructions(&ctx.accounts.sysvar_instructions)
-            .spl_token_program(&spl_token_info)
+            .tpl_token_program(&tpl_token_info)
             .spl_ata_program(spl_ata_program)
             .amount(1);
 

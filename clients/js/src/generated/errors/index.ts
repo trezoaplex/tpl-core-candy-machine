@@ -6,5 +6,5 @@
  * @see https://github.com/metaplex-foundation/kinobi
  */
 
-export * from './mplCoreCandyGuard';
-export * from './mplCoreCandyMachineCore';
+export * from './tplCoreCandyGuard';
+export * from './tplCoreCandyMachineCore';

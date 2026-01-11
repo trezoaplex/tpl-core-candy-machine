@@ -1,16 +1,16 @@
 use super::*;
 
 use anchor_lang::AccountsClose;
-use mpl_core::{
+use tpl_core::{
     accounts::BaseAssetV1,
     instructions::{
         AddPluginV1CpiBuilder, RevokePluginAuthorityV1CpiBuilder, UpdatePluginV1CpiBuilder,
     },
     types::{FreezeDelegate, Plugin, PluginAuthority, PluginType},
 };
-use mpl_core_candy_machine_core::CandyMachine;
+use tpl_core_candy_machine_core::CandyMachine;
 
-use solana_program::{
+use trezoa_program::{
     program::{invoke, invoke_signed},
     system_instruction, system_program,
 };
@@ -23,7 +23,7 @@ use crate::{
 
 pub const FREEZE_SOL_FEE: u64 = 10_000;
 
-/// Guard that charges an amount in SOL (lamports) for the mint with a freeze period.
+/// Guard that charges an amount in TRZ (lamports) for the mint with a freeze period.
 ///
 /// List of accounts required:
 ///
@@ -37,13 +37,13 @@ pub struct FreezeSolPayment {
     pub destination: Pubkey,
 }
 
-impl FreezeSolPayment {
+itpl FreezeSolPayment {
     const fn total_lamports(&self) -> u64 {
         self.lamports + FREEZE_SOL_FEE
     }
 }
 
-impl Guard for FreezeSolPayment {
+itpl Guard for FreezeSolPayment {
     fn size() -> usize {
         8    // lamports
         + 32 // destination
@@ -110,7 +110,7 @@ impl Guard for FreezeSolPayment {
             //                   destination pubkey, candy guard pubkey, candy machine pubkey]`).
             //   1. `[writable]` Mint account for the Asset.
             //   2. `[writable]` Collection account for the Asset.
-            //   3. `[]` MPL Core program ID.
+            //   3. `[]` TPL Core program ID.
             //   4. `[]` System program.
             FreezeInstruction::Thaw => {
                 msg!("Instruction: Thaw (FreezeSolPayment guard)");
@@ -134,7 +134,7 @@ impl Guard for FreezeSolPayment {
     }
 }
 
-impl Condition for FreezeSolPayment {
+itpl Condition for FreezeSolPayment {
     fn validate<'c, 'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -172,7 +172,7 @@ impl Condition for FreezeSolPayment {
                 self.total_lamports(),
                 ctx.accounts.payer.lamports(),
             );
-            return err!(CandyGuardError::NotEnoughSOL);
+            return err!(CandyGuardError::NotEnoughTRZ);
         }
 
         Ok(())
@@ -247,7 +247,7 @@ pub struct FreezeEscrow {
     pub authority: Pubkey,
 }
 
-impl FreezeEscrow {
+itpl FreezeEscrow {
     /// Maximum account size.
     pub const SIZE: usize = 8 // discriminator
         + 32    // candy guard
@@ -344,7 +344,7 @@ where
     ];
 
     // approves a delegate to lock and transfer the token
-    AddPluginV1CpiBuilder::new(&ctx.accounts.mpl_core_program)
+    AddPluginV1CpiBuilder::new(&ctx.accounts.tpl_core_program)
         .asset(&ctx.accounts.asset)
         .collection(Some(&ctx.accounts.collection))
         .authority(Some(&ctx.accounts.minter))
@@ -487,12 +487,12 @@ where
 
     let asset = try_get_account_info(ctx.remaining_accounts, 1)?;
     let collection = try_get_account_info(ctx.remaining_accounts, 2)?;
-    let mpl_core_program = try_get_account_info(ctx.remaining_accounts, 3)?;
+    let tpl_core_program = try_get_account_info(ctx.remaining_accounts, 3)?;
     let system_program = try_get_account_info(ctx.remaining_accounts, 4)?;
 
     let payer = &ctx.accounts.payer;
 
-    assert_keys_equal(mpl_core_program.key, &mpl_core::ID)?;
+    assert_keys_equal(tpl_core_program.key, &tpl_core::ID)?;
 
     let candy_guard_key = &ctx.accounts.candy_guard.key();
     let candy_machine_key = &ctx.accounts.candy_machine.key();
@@ -515,7 +515,7 @@ where
     ];
 
     let maybe_freeze_plugin =
-        mpl_core::fetch_plugin::<BaseAssetV1, FreezeDelegate>(&asset, PluginType::FreezeDelegate);
+        tpl_core::fetch_plugin::<BaseAssetV1, FreezeDelegate>(&asset, PluginType::FreezeDelegate);
 
     let is_frozen = match maybe_freeze_plugin {
         Ok((_, freeze_plugin, _)) => freeze_plugin.frozen,
@@ -523,7 +523,7 @@ where
     };
 
     if is_frozen {
-        UpdatePluginV1CpiBuilder::new(mpl_core_program)
+        UpdatePluginV1CpiBuilder::new(tpl_core_program)
             .authority(Some(freeze_pda))
             .collection(Some(collection))
             .payer(&ctx.accounts.payer)
@@ -532,7 +532,7 @@ where
             .system_program(system_program)
             .invoke_signed(&[&signer])?;
 
-        RevokePluginAuthorityV1CpiBuilder::new(mpl_core_program)
+        RevokePluginAuthorityV1CpiBuilder::new(tpl_core_program)
             .authority(Some(freeze_pda))
             .collection(Some(collection))
             .asset(asset)

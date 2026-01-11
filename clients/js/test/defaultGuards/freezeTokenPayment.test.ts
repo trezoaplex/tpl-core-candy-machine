@@ -3,7 +3,7 @@ import {
   fetchToken,
   findAssociatedTokenPda,
   setComputeUnitLimit,
-} from '@metaplex-foundation/mpl-toolbox';
+} from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
   isSome,
@@ -16,9 +16,9 @@ import {
   some,
   transactionBuilder,
   Umi,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test, { Assertions } from 'ava';
-import { AssetV1, fetchAssetV1 } from '@metaplex-foundation/mpl-core';
+import { AssetV1, fetchAssetV1 } from '@trezoaplex-foundation/tpl-core';
 import {
   addConfigLines,
   fetchFreezeEscrow,
@@ -55,8 +55,8 @@ test('it transfers tokens to an escrow account and freezes the NFT', async (t) =
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       freezeTokenPayment: some({
@@ -160,8 +160,8 @@ test('it allows minting even when the payer is different from the minter', async
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       freezeTokenPayment: some({
@@ -215,7 +215,7 @@ test('it can thaw an NFT once all NFTs are minted', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeTokenPayment: some({
         mint: tokenMint.publicKey,
@@ -267,7 +267,7 @@ test('it can unlock funds once all NFTs have been thawed', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeTokenPayment: some({
         mint: tokenMint.publicKey,
@@ -342,7 +342,7 @@ test('it cannot unlock funds if not all NFTs have been thawed', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeTokenPayment: some({
         mint: tokenMint.publicKey,
@@ -466,10 +466,10 @@ test('it can have multiple freeze escrow and reuse the same ones', async (t) => 
         candyMachine,
         index: 0,
         configLines: [
-          { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-          { name: 'Degen #2', uri: 'https://example.com/degen/2' },
-          { name: 'Degen #3', uri: 'https://example.com/degen/3' },
-          { name: 'Degen #4', uri: 'https://example.com/degen/4' },
+          { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+          { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
+          { name: 'Degen #3', uri: 'https://exatple.com/degen/3' },
+          { name: 'Degen #4', uri: 'https://exatple.com/degen/4' },
         ],
       })
     )
@@ -648,7 +648,7 @@ test('it fails to mint if the freeze escrow was not initialized', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeTokenPayment: some({
         mint: tokenMint.publicKey,
@@ -703,7 +703,7 @@ test('it fails to mint if the payer does not have enough tokens', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeTokenPayment: some({
         mint: tokenMint.publicKey,
@@ -758,7 +758,7 @@ test('it charges a bot tax if something goes wrong', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: some({ lamports: sol(0.1), lastInstruction: true }),
       freezeTokenPayment: some({
@@ -814,8 +814,8 @@ test('it transfers tokens to an escrow account and locks the Programmable NFT', 
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       freezeTokenPayment: some({
@@ -903,7 +903,7 @@ test('it can thaw a Programmable NFT once all NFTs are minted', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       freezeTokenPayment: some({
         mint: tokenMint.publicKey,

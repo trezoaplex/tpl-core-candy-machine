@@ -1,13 +1,13 @@
 use anchor_lang::prelude::*;
 use arrayref::array_ref;
-use mpl_core::{
+use tpl_core::{
     self,
     accounts::BaseCollectionV1,
     fetch_plugin,
     instructions::CreateV1CpiBuilder,
     types::{PluginAuthorityPair, PluginType, UpdateDelegate},
 };
-use solana_program::sysvar;
+use trezoa_program::sysvar;
 
 use crate::{
     constants::{AUTHORITY_SEED, EMPTY_STR, HIDDEN_SECTION, NULL_STRING},
@@ -22,7 +22,7 @@ pub(crate) struct MintAccounts<'info> {
     pub asset_owner: AccountInfo<'info>,
     pub asset: AccountInfo<'info>,
     pub collection: AccountInfo<'info>,
-    pub mpl_core_program: AccountInfo<'info>,
+    pub tpl_core_program: AccountInfo<'info>,
     pub system_program: AccountInfo<'info>,
     pub sysvar_instructions: Option<AccountInfo<'info>>,
     pub recent_slothashes: AccountInfo<'info>,
@@ -40,7 +40,7 @@ pub fn mint_asset<'info>(
         payer: ctx.accounts.payer.to_account_info(),
         recent_slothashes: ctx.accounts.recent_slothashes.to_account_info(),
         system_program: ctx.accounts.system_program.to_account_info(),
-        mpl_core_program: ctx.accounts.mpl_core_program.to_account_info(),
+        tpl_core_program: ctx.accounts.tpl_core_program.to_account_info(),
         sysvar_instructions: Some(ctx.accounts.sysvar_instructions.to_account_info()),
     };
 
@@ -77,8 +77,8 @@ pub(crate) fn process_mint_asset(
         return err!(CandyError::CollectionKeyMismatch);
     }
 
-    // collection metadata must be owner by mpl core
-    if !cmp_pubkeys(accounts.collection.owner, &mpl_core::ID) {
+    // collection metadata must be owner by tpl core
+    if !cmp_pubkeys(accounts.collection.owner, &tpl_core::ID) {
         return err!(CandyError::IncorrectOwner);
     }
 
@@ -208,12 +208,12 @@ pub fn get_config_line(
         EMPTY_STR.to_string()
     };
 
-    let complete_name = replace_patterns(settings.prefix_name.clone(), value_to_use) + &name;
-    let complete_uri = replace_patterns(settings.prefix_uri.clone(), value_to_use) + &uri;
+    let cotplete_name = replace_patterns(settings.prefix_name.clone(), value_to_use) + &name;
+    let cotplete_uri = replace_patterns(settings.prefix_uri.clone(), value_to_use) + &uri;
 
     Ok(ConfigLine {
-        name: complete_name,
-        uri: complete_uri,
+        name: cotplete_name,
+        uri: cotplete_uri,
     })
 }
 
@@ -237,7 +237,7 @@ fn create_and_mint(
         .as_ref()
         .ok_or(CandyError::MissingInstructionsSysvar)?;
 
-    CreateV1CpiBuilder::new(&accounts.mpl_core_program)
+    CreateV1CpiBuilder::new(&accounts.tpl_core_program)
         .payer(&accounts.payer)
         .asset(&accounts.asset)
         .owner(Some(&accounts.asset_owner))
@@ -245,7 +245,7 @@ fn create_and_mint(
         .uri(config_line.uri)
         .collection(Some(&accounts.collection))
         .plugins(plugins.to_vec())
-        .data_state(mpl_core::types::DataState::AccountState)
+        .data_state(tpl_core::types::DataState::AccountState)
         .authority(Some(&accounts.authority_pda))
         .system_program(&accounts.system_program)
         .invoke_signed(&[&authority_seeds])
@@ -293,8 +293,8 @@ pub struct MintAsset<'info> {
     /// Token Metadata program.
     ///
     /// CHECK: account checked in CPI
-    #[account(address = mpl_core::ID)]
-    mpl_core_program: UncheckedAccount<'info>,
+    #[account(address = tpl_core::ID)]
+    tpl_core_program: UncheckedAccount<'info>,
 
     /// System program.
     system_program: Program<'info, System>,

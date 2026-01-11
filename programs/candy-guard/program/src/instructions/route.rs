@@ -1,5 +1,5 @@
 use anchor_lang::prelude::*;
-use mpl_core_candy_machine_core::CandyMachine;
+use tpl_core_candy_machine_core::CandyMachine;
 
 use crate::state::{CandyGuard, CandyGuardData, GuardSet, GuardType, DATA_OFFSET};
 
@@ -9,9 +9,9 @@ pub mod unchecked_account {
 
     use anchor_lang::error::ErrorCode;
     use anchor_lang::{Accounts, AccountsExit, Key, Result, ToAccountInfos, ToAccountMetas};
-    use solana_program::account_info::AccountInfo;
-    use solana_program::instruction::AccountMeta;
-    use solana_program::pubkey::Pubkey;
+    use trezoa_program::account_info::AccountInfo;
+    use trezoa_program::instruction::AccountMeta;
+    use trezoa_program::pubkey::Pubkey;
     use std::collections::BTreeSet;
     use std::ops::Deref;
 
@@ -20,7 +20,7 @@ pub mod unchecked_account {
     #[derive(Debug, Clone)]
     pub struct UncheckedAccount<'info>(&'info AccountInfo<'info>);
 
-    impl<'info> UncheckedAccount<'info> {
+    itpl<'info> UncheckedAccount<'info> {
         pub fn try_from(acc_info: &'info AccountInfo<'info>) -> Self {
             Self(acc_info)
         }
@@ -30,7 +30,7 @@ pub mod unchecked_account {
         }
     }
 
-    impl<'info, B> Accounts<'info, B> for UncheckedAccount<'info> {
+    itpl<'info, B> Accounts<'info, B> for UncheckedAccount<'info> {
         fn try_accounts(
             _program_id: &Pubkey,
             accounts: &mut &'info [AccountInfo<'info>],
@@ -47,7 +47,7 @@ pub mod unchecked_account {
         }
     }
 
-    impl<'info> ToAccountMetas for UncheckedAccount<'info> {
+    itpl<'info> ToAccountMetas for UncheckedAccount<'info> {
         fn to_account_metas(&self, is_signer: Option<bool>) -> Vec<AccountMeta> {
             let is_signer = is_signer.unwrap_or(self.is_signer);
             let meta = match self.is_writable {
@@ -58,21 +58,21 @@ pub mod unchecked_account {
         }
     }
 
-    impl<'info> ToAccountInfos<'info> for UncheckedAccount<'info> {
+    itpl<'info> ToAccountInfos<'info> for UncheckedAccount<'info> {
         fn to_account_infos(&self) -> Vec<AccountInfo<'info>> {
             vec![self.0.clone()]
         }
     }
 
-    impl<'info> AccountsExit<'info> for UncheckedAccount<'info> {}
+    itpl<'info> AccountsExit<'info> for UncheckedAccount<'info> {}
 
-    impl<'info> AsRef<AccountInfo<'info>> for UncheckedAccount<'info> {
+    itpl<'info> AsRef<AccountInfo<'info>> for UncheckedAccount<'info> {
         fn as_ref(&self) -> &AccountInfo<'info> {
             self.0
         }
     }
 
-    impl<'info> Deref for UncheckedAccount<'info> {
+    itpl<'info> Deref for UncheckedAccount<'info> {
         type Target = AccountInfo<'info>;
 
         fn deref(&self) -> &Self::Target {
@@ -80,7 +80,7 @@ pub mod unchecked_account {
         }
     }
 
-    impl<'info> Key for UncheckedAccount<'info> {
+    itpl<'info> Key for UncheckedAccount<'info> {
         fn key(&self) -> Pubkey {
             *self.0.key
         }
@@ -142,7 +142,7 @@ where
     GuardSet::route(ctx, route_context, args)
 }
 
-/// Withdraw the rent SOL from the candy guard account.
+/// Withdraw the rent TRZ from the candy guard account.
 #[derive(Accounts)]
 #[instruction(args: RouteArgs)]
 pub struct Route<'info> {

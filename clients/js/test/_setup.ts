@@ -5,20 +5,20 @@ import {
   findMasterEditionPda,
   findMetadataPda,
   verifyCollectionV1,
-} from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   AssetV1,
   fetchAssetV1,
   createCollectionV1 as baseCreateCollection,
   createV1 as baseCreate,
   Key,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 import {
   createAssociatedToken,
   createMint,
   findAssociatedTokenPda,
   mintTokensTo,
-} from '@metaplex-foundation/mpl-toolbox';
+} from '@trezoaplex-foundation/tpl-toolbox';
 import {
   Context,
   DateTime,
@@ -34,8 +34,8 @@ import {
   publicKey,
   some,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
-import { createUmi as basecreateUmi } from '@metaplex-foundation/umi-bundle-tests';
+} from '@trezoaplex-foundation/umi';
+import { createUmi as basecreateUmi } from '@trezoaplex-foundation/umi-bundle-tests';
 import { Assertions } from 'ava';
 import {
   CandyGuardDataArgs,
@@ -48,7 +48,7 @@ import {
   createCandyGuard as baseCreateCandyGuard,
   createCandyMachine as baseCreateCandyMachineV2,
   findCandyGuardPda,
-  mplCandyMachine,
+  tplCandyMachine,
   wrap,
 } from '../src';
 
@@ -57,7 +57,7 @@ export const METAPLEX_DEFAULT_RULESET = publicKey(
 );
 
 export const createUmi = async () =>
-  (await basecreateUmi()).use(mplCandyMachine());
+  (await basecreateUmi()).use(tplCandyMachine());
 
 export const createNft = async (
   umi: Umi,
@@ -266,7 +266,7 @@ export const createV2 = async <DA extends GuardSetArgs = DefaultGuardSetArgs>(
 export const defaultAssetData = () => ({
   name: 'My Asset',
   sellerFeeBasisPoints: percentAmount(10, 2),
-  uri: 'https://example.com/my-asset.json',
+  uri: 'https://exatple.com/my-asset.json',
   plugins: [],
 });
 
@@ -396,6 +396,6 @@ export const assertBurnedAsset = async (
 export const yesterday = (): DateTime => now() - 3600n * 24n;
 export const tomorrow = (): DateTime => now() + 3600n * 24n;
 
-// TODO move to mpl-core
+// TODO move to tpl-core
 export const isFrozen = (asset: AssetV1): boolean =>
   asset.freezeDelegate?.frozen || false;

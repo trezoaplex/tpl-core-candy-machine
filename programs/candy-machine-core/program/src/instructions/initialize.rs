@@ -1,4 +1,4 @@
-use anchor_lang::{prelude::*, solana_program::sysvar, Discriminator};
+use anchor_lang::{prelude::*, trezoa_program::sysvar, Discriminator};
 
 use crate::{
     approve_asset_collection_delegate,
@@ -39,7 +39,7 @@ pub fn initialize(ctx: Context<Initialize>, data: CandyMachineData) -> Result<()
         collection_update_authority: ctx.accounts.collection_update_authority.to_account_info(),
         system_program: ctx.accounts.system_program.to_account_info(),
         sysvar_instructions: ctx.accounts.sysvar_instructions.to_account_info(),
-        mpl_core_program: ctx.accounts.mpl_core_program.to_account_info(),
+        tpl_core_program: ctx.accounts.tpl_core_program.to_account_info(),
     };
 
     approve_asset_collection_delegate(delegate_accounts)
@@ -93,8 +93,8 @@ pub struct Initialize<'info> {
     /// Token Metadata program.
     ///
     /// CHECK: account constraint checked in account trait
-    #[account(address = mpl_core::ID)]
-    mpl_core_program: UncheckedAccount<'info>,
+    #[account(address = tpl_core::ID)]
+    tpl_core_program: UncheckedAccount<'info>,
 
     /// System program.
     system_program: Program<'info, System>,

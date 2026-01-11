@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 pub use anchor_lang::prelude::*;
-use mpl_core::{
+use tpl_core::{
     accounts::BaseAssetV1,
     types::{PluginAuthorityPair, UpdateAuthority},
 };

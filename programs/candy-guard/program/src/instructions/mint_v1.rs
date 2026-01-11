@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
-use anchor_lang::{prelude::*, solana_program::sysvar, Discriminator};
-use mpl_core_candy_machine_core::CandyMachine;
-use solana_program::{instruction::Instruction, program::invoke_signed};
+use anchor_lang::{prelude::*, trezoa_program::sysvar, Discriminator};
+use tpl_core_candy_machine_core::CandyMachine;
+use trezoa_program::{instruction::Instruction, program::invoke_signed};
 
 use crate::{
     guards::{CandyGuardError, EvaluationContext},
@@ -39,7 +39,7 @@ where
         recent_slothashes: ctx.accounts.recent_slothashes.to_account_info(),
         system_program: ctx.accounts.system_program.to_account_info(),
         sysvar_instructions: ctx.accounts.sysvar_instructions.to_account_info(),
-        mpl_core_program: ctx.accounts.mpl_core_program.to_account_info(),
+        tpl_core_program: ctx.accounts.tpl_core_program.to_account_info(),
         remaining: ctx.remaining_accounts,
     };
 
@@ -127,7 +127,7 @@ fn validate(ctx: &EvaluationContext) -> Result<()> {
         return err!(CandyGuardError::CollectionKeyMismatch);
     }
 
-    if !cmp_pubkeys(ctx.accounts.collection.owner, &mpl_core::ID) {
+    if !cmp_pubkeys(ctx.accounts.collection.owner, &tpl_core::ID) {
         return err!(CandyGuardError::IncorrectOwner);
     }
 
@@ -139,7 +139,7 @@ fn cpi_mint(ctx: &EvaluationContext) -> Result<()> {
     let candy_guard = &ctx.accounts.candy_guard;
 
     // candy machine mint instruction accounts
-    let mint_accounts = Box::new(mpl_core_candy_machine_core::cpi::accounts::MintAsset {
+    let mint_accounts = Box::new(tpl_core_candy_machine_core::cpi::accounts::MintAsset {
         candy_machine: ctx.accounts.candy_machine.to_account_info(),
         authority_pda: ctx.accounts.candy_machine_authority_pda.clone(),
         mint_authority: candy_guard.to_account_info(),
@@ -147,7 +147,7 @@ fn cpi_mint(ctx: &EvaluationContext) -> Result<()> {
         asset_owner: ctx.accounts.owner.clone(),
         asset: ctx.accounts.asset.clone(),
         collection: ctx.accounts.collection.clone(),
-        mpl_core_program: ctx.accounts.mpl_core_program.clone(),
+        tpl_core_program: ctx.accounts.tpl_core_program.clone(),
         system_program: ctx.accounts.system_program.clone(),
         sysvar_instructions: ctx.accounts.sysvar_instructions.clone(),
         recent_slothashes: ctx.accounts.recent_slothashes.clone(),
@@ -162,14 +162,14 @@ fn cpi_mint(ctx: &EvaluationContext) -> Result<()> {
         }
     });
 
-    let args = mpl_core_candy_machine_core::instruction::MintAsset {
-        args: mpl_core_candy_machine_core::MintAssetArgs {
+    let args = tpl_core_candy_machine_core::instruction::MintAsset {
+        args: tpl_core_candy_machine_core::MintAssetArgs {
             plugins: ctx.plugins.to_vec(),
         },
     };
     let arg_data = args.try_to_vec()?;
 
-    let data = mpl_core_candy_machine_core::instruction::MintAsset::DISCRIMINATOR
+    let data = tpl_core_candy_machine_core::instruction::MintAsset::DISCRIMINATOR
         .to_vec()
         .iter()
         .cloned()
@@ -177,7 +177,7 @@ fn cpi_mint(ctx: &EvaluationContext) -> Result<()> {
         .collect();
 
     let mint_ix = Instruction {
-        program_id: mpl_core_candy_machine_core::ID,
+        program_id: tpl_core_candy_machine_core::ID,
         accounts: mint_metas,
         data,
     };
@@ -201,7 +201,7 @@ pub struct MintV1<'info> {
     /// Candy Machine program account.
     ///
     /// CHECK: account constraints checked in account trait
-    #[account(address = mpl_core_candy_machine_core::id())]
+    #[account(address = tpl_core_candy_machine_core::id())]
     candy_machine_program: AccountInfo<'info>,
 
     /// Candy machine account.
@@ -214,11 +214,11 @@ pub struct MintV1<'info> {
     #[account(mut)]
     candy_machine_authority_pda: UncheckedAccount<'info>,
 
-    /// Payer for the mint (SOL) fees.
+    /// Payer for the mint (TRZ) fees.
     #[account(mut)]
     payer: Signer<'info>,
 
-    /// Minter account for validation and non-SOL fees.
+    /// Minter account for validation and non-TRZ fees.
     #[account(mut)]
     minter: Signer<'info>,
 
@@ -243,17 +243,17 @@ pub struct MintV1<'info> {
     /// Token Metadata program.
     ///
     /// CHECK: account checked in CPI
-    // #[account(address = mpl_token_metadata::ID)]
+    // #[account(address = tpl_token_metadata::ID)]
     // token_metadata_program: Option<UncheckedAccount<'info>>,
 
     /// Token Metadata program.
     ///
     /// CHECK: account checked in CPI
-    #[account(address = mpl_core::ID)]
-    mpl_core_program: UncheckedAccount<'info>,
+    #[account(address = tpl_core::ID)]
+    tpl_core_program: UncheckedAccount<'info>,
 
-    /// SPL Token program.
-    // spl_token_program: Program<'info, Token>,
+    /// TPL Token program.
+    // tpl_token_program: Program<'info, Token>,
 
     /// System program.
     system_program: Program<'info, System>,

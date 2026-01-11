@@ -123,7 +123,7 @@
           ]
         },
         {
-          "name": "mplCoreProgram",
+          "name": "tplCoreProgram",
           "isMut": false,
           "isSigner": false,
           "docs": [
@@ -244,7 +244,7 @@
           ]
         },
         {
-          "name": "mplCoreProgram",
+          "name": "tplCoreProgram",
           "isMut": false,
           "isSigner": false,
           "docs": [
@@ -420,7 +420,7 @@
           ]
         },
         {
-          "name": "mplCoreProgram",
+          "name": "tplCoreProgram",
           "isMut": false,
           "isSigner": false,
           "docs": [
@@ -929,7 +929,7 @@
     {
       "code": 6028,
       "name": "MissingSplAtaProgram",
-      "msg": "Missing SPL ATA program"
+      "msg": "Missing TPL ATA program"
     },
     {
       "code": 6029,
@@ -944,7 +944,7 @@
   ],
   "metadata": {
     "address": "CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J",
-    "origin": "anchor",
+    "origin": "trezoa",
     "binaryVersion": "0.27.0",
     "libVersion": "0.28.0"
   }

@@ -1,4 +1,4 @@
-use mpl_core::accounts::BaseAssetV1;
+use tpl_core::accounts::BaseAssetV1;
 
 use super::*;
 use crate::{errors::CandyGuardError, state::GuardType, utils::assert_keys_equal};
@@ -13,7 +13,7 @@ pub struct AssetGate {
     pub required_collection: Pubkey,
 }
 
-impl Guard for AssetGate {
+itpl Guard for AssetGate {
     fn size() -> usize {
         32 // required_collection
     }
@@ -23,7 +23,7 @@ impl Guard for AssetGate {
     }
 }
 
-impl Condition for AssetGate {
+itpl Condition for AssetGate {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -43,14 +43,14 @@ impl Condition for AssetGate {
     }
 }
 
-impl AssetGate {
+itpl AssetGate {
     pub fn verify_collection(
         asset_account: &AccountInfo,
         collection: &Pubkey,
         owner: &Pubkey,
     ) -> Result<()> {
         // validates the metadata information
-        assert_keys_equal(asset_account.owner, &mpl_core::ID)?;
+        assert_keys_equal(asset_account.owner, &tpl_core::ID)?;
 
         let asset: BaseAssetV1 = BaseAssetV1::try_from(asset_account)?;
         if asset.update_authority != UpdateAuthority::Collection(*collection) {

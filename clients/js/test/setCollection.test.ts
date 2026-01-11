@@ -2,14 +2,14 @@ import {
   generateSigner,
   publicKey,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   PluginType,
   revokeCollectionPluginAuthorityV1,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 import {
   CandyMachine,
   fetchCandyMachine,
@@ -63,8 +63,8 @@ test('it cannot update the collection of a candy machine when mint is in progres
     collection: collectionA.publicKey,
     collectionUpdateAuthority: collectionUpdateAuthorityA,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 
@@ -112,8 +112,8 @@ test.only('it can set the same collection of a candy machine when mint is in pro
     collection: collectionA.publicKey,
     collectionUpdateAuthority: collectionUpdateAuthorityA,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
   });
 

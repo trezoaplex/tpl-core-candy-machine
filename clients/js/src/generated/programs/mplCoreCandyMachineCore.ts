@@ -11,19 +11,19 @@ import {
   Context,
   Program,
   PublicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   getMplCoreCandyMachineCoreErrorFromCode,
   getMplCoreCandyMachineCoreErrorFromName,
 } from '../errors';
 
-export const MPL_CORE_CANDY_MACHINE_CORE_PROGRAM_ID =
+export const TPL_CORE_CANDY_MACHINE_CORE_PROGRAM_ID =
   'CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J' as PublicKey<'CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J'>;
 
 export function createMplCoreCandyMachineCoreProgram(): Program {
   return {
-    name: 'mplCoreCandyMachineCore',
-    publicKey: MPL_CORE_CANDY_MACHINE_CORE_PROGRAM_ID,
+    name: 'tplCoreCandyMachineCore',
+    publicKey: TPL_CORE_CANDY_MACHINE_CORE_PROGRAM_ID,
     getErrorFromCode(code: number, cause?: Error) {
       return getMplCoreCandyMachineCoreErrorFromCode(code, this, cause);
     },
@@ -40,7 +40,7 @@ export function getMplCoreCandyMachineCoreProgram<T extends Program = Program>(
   context: Pick<Context, 'programs'>,
   clusterFilter?: ClusterFilter
 ): T {
-  return context.programs.get<T>('mplCoreCandyMachineCore', clusterFilter);
+  return context.programs.get<T>('tplCoreCandyMachineCore', clusterFilter);
 }
 
 export function getMplCoreCandyMachineCoreProgramId(
@@ -48,8 +48,8 @@ export function getMplCoreCandyMachineCoreProgramId(
   clusterFilter?: ClusterFilter
 ): PublicKey {
   return context.programs.getPublicKey(
-    'mplCoreCandyMachineCore',
-    MPL_CORE_CANDY_MACHINE_CORE_PROGRAM_ID,
+    'tplCoreCandyMachineCore',
+    TPL_CORE_CANDY_MACHINE_CORE_PROGRAM_ID,
     clusterFilter
   );
 }

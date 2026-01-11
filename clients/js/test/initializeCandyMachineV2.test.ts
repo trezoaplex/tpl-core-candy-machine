@@ -1,11 +1,11 @@
-import { createAccountWithRent } from '@metaplex-foundation/mpl-toolbox';
+import { createAccountWithRent } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
   none,
   publicKey,
   some,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   CandyMachine,
@@ -28,7 +28,7 @@ test('it can initialize a new candy machine account', async (t) => {
       createAccountWithRent(umi, {
         newAccount: candyMachine,
         space: 5000,
-        programId: umi.programs.get('mplCoreCandyMachineCore').publicKey,
+        programId: umi.programs.get('tplCoreCandyMachineCore').publicKey,
       })
     )
     .sendAndConfirm(umi);
@@ -47,7 +47,7 @@ test('it can initialize a new candy machine account', async (t) => {
         configLineSettings: some({
           prefixName: 'My NFT #',
           nameLength: 8,
-          prefixUri: 'https://example.com/',
+          prefixUri: 'https://exatple.com/',
           uriLength: 20,
           isSequential: false,
         }),
@@ -73,7 +73,7 @@ test('it can initialize a new candy machine account', async (t) => {
       configLineSettings: some({
         prefixName: 'My NFT #',
         nameLength: 8,
-        prefixUri: 'https://example.com/',
+        prefixUri: 'https://exatple.com/',
         uriLength: 20,
         isSequential: false,
       }),

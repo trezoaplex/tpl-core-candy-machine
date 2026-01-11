@@ -10,7 +10,7 @@ import {
   Serializer,
   string,
   struct,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 
 /** Guard that sets a specific start date for the mint. */
 export type VanityMint = { regex: string };

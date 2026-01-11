@@ -2,21 +2,21 @@ use super::*;
 
 use crate::{state::GuardType, utils::*};
 
-/// Guard that requires addresses that hold an amount of a specified spl-token
+/// Guard that requires addresses that hold an amount of a specified tpl-token
 /// and burns them.
 ///
 /// List of accounts required:
 ///
 ///   0. `[writable]` Token account holding the required amount.
 ///   1. `[writable]` Token mint account.
-///   2. `[]` SPL token program.
+///   2. `[]` TPL token program.
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, Debug)]
 pub struct TokenBurn {
     pub amount: u64,
     pub mint: Pubkey,
 }
 
-impl Guard for TokenBurn {
+itpl Guard for TokenBurn {
     fn size() -> usize {
         8    // amount
         + 32 // mint
@@ -27,7 +27,7 @@ impl Guard for TokenBurn {
     }
 }
 
-impl Condition for TokenBurn {
+itpl Condition for TokenBurn {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -53,9 +53,9 @@ impl Condition for TokenBurn {
         } else {
             return err!(CandyGuardError::NotEnoughTokens);
         }
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, token_gate_index + 2)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, token_gate_index + 2)?;
         ctx.account_cursor += 1;
-        assert_keys_equal(spl_token_program.key, &spl_token::ID)?;
+        assert_keys_equal(tpl_token_program.key, &tpl_token::ID)?;
         ctx.indices.insert("token_burn_index", token_gate_index);
 
         Ok(())
@@ -71,15 +71,15 @@ impl Condition for TokenBurn {
         // the accounts have already being validated
         let token_gate_account = try_get_account_info(ctx.accounts.remaining, token_gate_index)?;
         let token_gate_mint = try_get_account_info(ctx.accounts.remaining, token_gate_index + 1)?;
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, token_gate_index + 2)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, token_gate_index + 2)?;
 
-        spl_token_burn(TokenBurnParams {
+        tpl_token_burn(TokenBurnParams {
             mint: token_gate_mint.to_account_info(),
             source: token_gate_account.to_account_info(),
             amount: self.amount,
             authority: ctx.accounts.minter.to_account_info(),
             authority_signer_seeds: None,
-            token_program: spl_token_program.to_account_info(),
+            token_program: tpl_token_program.to_account_info(),
         })?;
 
         Ok(())

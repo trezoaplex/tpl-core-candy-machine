@@ -88,9 +88,9 @@ jobs:
     - name: Identify Program
       run: |
         if [ "${{ inputs.program }}" == "candy-guard" ]; then
-          echo PROGRAM_NAME="mpl_core_candy_guard" >> $GITHUB_ENV
+          echo PROGRAM_NAME="tpl_core_candy_guard" >> $GITHUB_ENV
         else
-          echo PROGRAM_NAME="mpl_core_candy_machine_core" >> $GITHUB_ENV
+          echo PROGRAM_NAME="tpl_core_candy_machine_core" >> $GITHUB_ENV
         fi
 
     - name: Create Release

@@ -1,14 +1,14 @@
 /* eslint-disable no-promise-executor-return */
-import { getMplTokenMetadataProgramId } from '@metaplex-foundation/mpl-token-metadata';
+import { getMplTokenMetadataProgramId } from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   getSplAssociatedTokenProgramId,
   getSplTokenProgramId,
   getSysvar,
   setComputeUnitLimit,
-} from '@metaplex-foundation/mpl-toolbox';
-import { generateSigner, transactionBuilder } from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/tpl-toolbox';
+import { generateSigner, transactionBuilder } from '@trezoaplex-foundation/umi';
 import test from 'ava';
-import { getMplCoreProgramId } from '@metaplex-foundation/mpl-core';
+import { getMplCoreProgramId } from '@trezoaplex-foundation/tpl-core';
 import {
   createLutForCandyMachine,
   findCandyGuardPda,
@@ -30,7 +30,7 @@ test('it can create a LUT for a candy machine v2', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {},
   });
 
@@ -103,7 +103,7 @@ test('it can create a LUT for a candy machine with no candy guard', async (t) =>
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
   });
 
   // And a custom mint authority.

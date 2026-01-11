@@ -1,13 +1,13 @@
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
   publicKey,
   sol,
   some,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
-import { generateSignerWithSol } from '@metaplex-foundation/umi-bundle-tests';
+import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
 import { mintV1 } from '../../src';
 import {
   assertBotTax,
@@ -31,7 +31,7 @@ test('it burns a specific Asset to allow minting', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       assetBurn: some({ requiredCollection: publicKey(requiredCollection) }),
     },
@@ -78,7 +78,7 @@ test('it allows minting even when the payer is different from the minter', async
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       assetBurn: some({ requiredCollection: publicKey(requiredCollection) }),
     },
@@ -118,7 +118,7 @@ test('it fails if there is not valid Asset to burn', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       assetBurn: some({ requiredCollection: requiredCollection.publicKey }),
     },
@@ -157,7 +157,7 @@ test('it charges a bot tax when trying to mint using the wrong Asset', async (t)
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: some({ lamports: sol(0.01), lastInstruction: true }),
       assetBurn: some({ requiredCollection: requiredCollection.publicKey }),

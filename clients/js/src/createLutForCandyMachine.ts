@@ -1,10 +1,10 @@
-import { getMplTokenMetadataProgramId } from '@metaplex-foundation/mpl-token-metadata';
+import { getMplTokenMetadataProgramId } from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   createLut,
   getSysvar,
   getSplAssociatedTokenProgramId,
   getSplTokenProgramId,
-} from '@metaplex-foundation/mpl-toolbox';
+} from '@trezoaplex-foundation/tpl-toolbox';
 import {
   AddressLookupTableInput,
   Context,
@@ -12,8 +12,8 @@ import {
   Signer,
   TransactionBuilder,
   uniquePublicKeys,
-} from '@metaplex-foundation/umi';
-import { getMplCoreProgramId } from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/umi';
+import { getMplCoreProgramId } from '@trezoaplex-foundation/tpl-core';
 import {
   fetchCandyMachine,
   getMplCoreCandyMachineCoreProgramId,

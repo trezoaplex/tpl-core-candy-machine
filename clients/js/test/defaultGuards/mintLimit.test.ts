@@ -1,10 +1,10 @@
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
   sol,
   some,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMintCounter,
@@ -27,8 +27,8 @@ test('it allows minting when the mint limit is not reached', async (t) => {
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       mintLimit: some({ id: 1, limit: 5 }),
@@ -70,8 +70,8 @@ test('it allows minting even when the payer is different from the minter', async
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       mintLimit: some({ id: 1, limit: 5 }),
@@ -115,8 +115,8 @@ test('it forbids minting when the mint limit is reached', async (t) => {
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       mintLimit: some({ id: 42, limit: 1 }),
@@ -161,8 +161,8 @@ test('the mint limit is local to each wallet', async (t) => {
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       mintLimit: some({ id: 42, limit: 1 }),
@@ -213,8 +213,8 @@ test('it charges a bot tax when trying to mint after the limit', async (t) => {
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #2', uri: 'https://example.com/degen/2' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #2', uri: 'https://exatple.com/degen/2' },
     ],
     guards: {
       botTax: some({ lamports: sol(0.1), lastInstruction: true }),

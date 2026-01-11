@@ -1,7 +1,7 @@
 import {
   findAssociatedTokenPda,
   getSplTokenProgramId,
-} from '@metaplex-foundation/mpl-toolbox';
+} from '@trezoaplex-foundation/tpl-toolbox';
 import {
   getTokenPaymentSerializer,
   TokenPayment,

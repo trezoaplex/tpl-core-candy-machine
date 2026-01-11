@@ -1,4 +1,4 @@
-use mpl_core::instructions::TransferV1CpiBuilder;
+use tpl_core::instructions::TransferV1CpiBuilder;
 
 use super::*;
 
@@ -18,7 +18,7 @@ pub struct AssetPaymentMulti {
     pub num: u8,
 }
 
-impl Guard for AssetPaymentMulti {
+itpl Guard for AssetPaymentMulti {
     fn size() -> usize {
         32 // required_collection
         + 32 // destination
@@ -30,7 +30,7 @@ impl Guard for AssetPaymentMulti {
     }
 }
 
-impl Condition for AssetPaymentMulti {
+itpl Condition for AssetPaymentMulti {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -91,7 +91,7 @@ impl Condition for AssetPaymentMulti {
         while i < usize::from(self.num) {
             *asset_account = try_get_account_info(ctx.accounts.remaining, index + i + 2)?;
 
-            TransferV1CpiBuilder::new(&ctx.accounts.mpl_core_program)
+            TransferV1CpiBuilder::new(&ctx.accounts.tpl_core_program)
                 .collection(Some(collection_account))
                 .asset(&asset_account)
                 .authority(Some(&ctx.accounts.minter))

@@ -1,12 +1,12 @@
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
   sol,
   some,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
-import { generateSignerWithSol } from '@metaplex-foundation/umi-bundle-tests';
+import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
 import { mintV1 } from '../../src';
 import {
   assertBurnedAsset,
@@ -31,7 +31,7 @@ test('it burns multiple assets to allow minting', async (t) => {
 
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       assetBurnMulti: some({ requiredCollection, num: 5 }),
     },
@@ -77,7 +77,7 @@ test('it fails to mint if not enough assets are burned', async (t) => {
 
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       assetBurnMulti: some({ requiredCollection, num: 5 }),
     },
@@ -120,7 +120,7 @@ test('if fails to mint if minter does not own the assets', async (t) => {
 
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       assetBurnMulti: some({ requiredCollection, num: 5 }),
     },

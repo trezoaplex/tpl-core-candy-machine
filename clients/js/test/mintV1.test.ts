@@ -1,17 +1,17 @@
 /* eslint-disable no-await-in-loop */
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   PublicKey,
   Umi,
   generateSigner,
   isEqualToAmount,
   none,
-  sol,
+  trz,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
-import { generateSignerWithSol } from '@metaplex-foundation/umi-bundle-tests';
+} from '@trezoaplex-foundation/umi';
+import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
 import test from 'ava';
-import { fetchAssetV1 } from '@metaplex-foundation/mpl-core';
+import { fetchAssetV1 } from '@trezoaplex-foundation/tpl-core';
 import { CandyMachine, fetchCandyMachine, mintV1 } from '../src';
 import {
   assertSuccessfulMint,
@@ -28,7 +28,7 @@ test('it can mint from a candy guard with no guards', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const candyMachineSigner = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {},
     groups: [],
   });
@@ -64,10 +64,10 @@ test('it can mint from a candy guard with guards', async (t) => {
   const destination = generateSigner(umi).publicKey;
   const candyMachineSigner = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
-      solPayment: { lamports: sol(2), destination },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
+      solPayment: { lamports: trz(2), destination },
     },
   });
   const candyMachine = candyMachineSigner.publicKey;
@@ -75,7 +75,7 @@ test('it can mint from a candy guard with guards', async (t) => {
   // When we mint from the candy guard.
   const mint = generateSigner(umi);
   const minter = generateSigner(umi);
-  const payer = await generateSignerWithSol(umi, sol(10));
+  const payer = await generateSignerWithSol(umi, trz(10));
   await transactionBuilder()
     .add(setComputeUnitLimit(umi, { units: 600_000 }))
     .add(
@@ -97,7 +97,7 @@ test('it can mint from a candy guard with guards', async (t) => {
 
   // And the payer was charged.
   const payerBalance = await umi.rpc.getBalance(payer.publicKey);
-  t.true(isEqualToAmount(payerBalance, sol(8), sol(0.1)));
+  t.true(isEqualToAmount(payerBalance, trz(8), trz(0.1)));
 
   // And the candy machine was updated.
   const candyMachineAccount = await fetchCandyMachine(umi, candyMachine);
@@ -112,10 +112,10 @@ test('it can mint from a candy guard with guards to different owner', async (t) 
   const destination = generateSigner(umi).publicKey;
   const candyMachineSigner = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
-      solPayment: { lamports: sol(2), destination },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
+      solPayment: { lamports: trz(2), destination },
     },
   });
   const candyMachine = candyMachineSigner.publicKey;
@@ -123,7 +123,7 @@ test('it can mint from a candy guard with guards to different owner', async (t) 
   // When we mint from the candy guard.
   const mint = generateSigner(umi);
   const minter = generateSigner(umi);
-  const payer = await generateSignerWithSol(umi, sol(10));
+  const payer = await generateSignerWithSol(umi, trz(10));
   await transactionBuilder()
     .add(setComputeUnitLimit(umi, { units: 600_000 }))
     .add(
@@ -146,7 +146,7 @@ test('it can mint from a candy guard with guards to different owner', async (t) 
 
   // And the payer was charged.
   const payerBalance = await umi.rpc.getBalance(payer.publicKey);
-  t.true(isEqualToAmount(payerBalance, sol(8), sol(0.1)));
+  t.true(isEqualToAmount(payerBalance, trz(8), trz(0.1)));
 
   // And the candy machine was updated.
   const candyMachineAccount = await fetchCandyMachine(umi, candyMachine);
@@ -160,10 +160,10 @@ test('it can mint from a candy guard with groups', async (t) => {
   const destination = generateSigner(umi).publicKey;
   const candyMachineSigner = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
-      solPayment: { lamports: sol(2), destination },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
+      solPayment: { lamports: trz(2), destination },
     },
     groups: [
       { label: 'GROUP1', guards: { startDate: { date: yesterday() } } },
@@ -200,8 +200,8 @@ test('it cannot mint using the default guards if the candy guard has groups', as
   const destination = generateSigner(umi).publicKey;
   const candyMachineSigner = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
-    guards: { solPayment: { lamports: sol(2), destination } },
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
+    guards: { solPayment: { lamports: trz(2), destination } },
     groups: [
       { label: 'GROUP1', guards: { startDate: { date: yesterday() } } },
       { label: 'GROUP2', guards: { startDate: { date: tomorrow() } } },
@@ -237,8 +237,8 @@ test('it cannot mint from a group if the provided group label does not exist', a
   const destination = generateSigner(umi).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
-    guards: { solPayment: { lamports: sol(2), destination } },
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
+    guards: { solPayment: { lamports: trz(2), destination } },
     groups: [{ label: 'GROUP1', guards: { startDate: { date: yesterday() } } }],
   });
 
@@ -270,12 +270,12 @@ test('it can mint using an explicit payer', async (t) => {
   const destination = generateSigner(umi).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
-    guards: { solPayment: { lamports: sol(2), destination } },
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
+    guards: { solPayment: { lamports: trz(2), destination } },
   });
 
-  // And an explicit payer with 10 SOL.
-  const payer = await generateSignerWithSol(umi, sol(10));
+  // And an explicit payer with 10 TRZ.
+  const payer = await generateSignerWithSol(umi, trz(10));
 
   // When we mint from it using that payer.
   const mint = generateSigner(umi);
@@ -299,7 +299,7 @@ test('it can mint using an explicit payer', async (t) => {
 
   // And the payer was charged.
   const payerBalance = await umi.rpc.getBalance(payer.publicKey);
-  t.true(isEqualToAmount(payerBalance, sol(8), sol(0.1)));
+  t.true(isEqualToAmount(payerBalance, trz(8), trz(0.1)));
 });
 
 test('it cannot mint from an empty candy machine', async (t) => {
@@ -338,7 +338,7 @@ test('it cannot mint from a candy machine that is not fully loaded', async (t) =
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
     itemsAvailable: 2,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {},
   });
 
@@ -367,7 +367,7 @@ test('it cannot mint from a candy machine that has been fully minted', async (t)
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {},
   });
   const mint = generateSigner(umi);
@@ -409,7 +409,7 @@ test('it can mint from a candy machine using hidden settings', async (t) => {
     configLineSettings: none(),
     hiddenSettings: {
       name: 'Degen #$ID+1$',
-      uri: 'https://example.com/degen/$ID+1$',
+      uri: 'https://exatple.com/degen/$ID+1$',
       hash: new Uint8Array(32),
     },
     guards: {},
@@ -435,7 +435,7 @@ test('it can mint from a candy machine using hidden settings', async (t) => {
     mint,
     owner: minter,
     name: 'Degen #1',
-    uri: 'https://example.com/degen/1',
+    uri: 'https://exatple.com/degen/1',
   });
 });
 
@@ -446,7 +446,7 @@ test('it can mint from a candy machine sequentially', async (t) => {
   const indices = Array.from({ length: 10 }, (x, i) => i + 1);
   const configLines = indices.map((index) => ({
     name: `${index}`,
-    uri: `https://example.com/degen/${index}`,
+    uri: `https://exatple.com/degen/${index}`,
   }));
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
@@ -475,7 +475,7 @@ test('it can mint from a candy machine in a random order', async (t) => {
   const indices = Array.from({ length: 10 }, (x, i) => i + 1);
   const configLines = indices.map((index) => ({
     name: `${index}`,
-    uri: `https://example.com/degen/${index}`,
+    uri: `https://exatple.com/degen/${index}`,
   }));
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
@@ -507,7 +507,7 @@ test('it can mint a programmable NFT', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {},
   });
 

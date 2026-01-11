@@ -2,7 +2,7 @@ import {
   ACCOUNT_HEADER_SIZE,
   transactionBuilder,
   TransactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import { CANDY_GUARD_DATA } from './constants';
 import { DefaultGuardSetArgs } from './defaultGuards';
 import {
@@ -40,7 +40,7 @@ export function createCandyGuard<DA extends GuardSetArgs = DefaultGuardSetArgs>(
     >
 ): TransactionBuilder {
   const { guards, groups, ...rest } = input;
-  const program = context.programs.get<CandyGuardProgram>('mplCoreCandyGuard');
+  const program = context.programs.get<CandyGuardProgram>('tplCoreCandyGuard');
   const serializer = getCandyGuardDataSerializer<
     DA extends undefined ? DefaultGuardSetArgs : DA,
     any

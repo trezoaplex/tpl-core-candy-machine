@@ -1,7 +1,7 @@
 import {
   fixSerializer,
   mapSerializer,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { ExceededRegexLengthError } from '../errors';
 import {
   getVanityMintSerializer,

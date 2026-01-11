@@ -1,4 +1,4 @@
-use anchor_lang::{prelude::*, solana_program::sysvar};
+use anchor_lang::{prelude::*, trezoa_program::sysvar};
 
 use crate::{
     approve_asset_collection_delegate, cmp_pubkeys, constants::AUTHORITY_SEED,
@@ -26,7 +26,7 @@ pub fn set_collection(ctx: Context<SetCollection>) -> Result<()> {
     // revoking the existing metadata delegate
 
     let revoke_accounts = RevokeAssetDelegateHelperAccounts {
-        mpl_core_program: accounts.mpl_core_program.to_account_info(),
+        tpl_core_program: accounts.tpl_core_program.to_account_info(),
         authority_pda: accounts.authority_pda.to_account_info(),
         collection: accounts.collection.to_account_info(),
         payer: accounts.payer.to_account_info(),
@@ -47,7 +47,7 @@ pub fn set_collection(ctx: Context<SetCollection>) -> Result<()> {
         collection_update_authority: accounts.new_collection_update_authority.to_account_info(),
         system_program: accounts.system_program.to_account_info(),
         sysvar_instructions: accounts.sysvar_instructions.to_account_info(),
-        mpl_core_program: accounts.mpl_core_program.to_account_info(),
+        tpl_core_program: accounts.tpl_core_program.to_account_info(),
     };
 
     approve_asset_collection_delegate(delegate_accounts)
@@ -100,8 +100,8 @@ pub struct SetCollection<'info> {
     /// Token Metadata program.
     ///
     /// CHECK: account checked in CPI
-    #[account(address = mpl_core::ID)]
-    mpl_core_program: UncheckedAccount<'info>,
+    #[account(address = tpl_core::ID)]
+    tpl_core_program: UncheckedAccount<'info>,
 
     /// System program.
     system_program: Program<'info, System>,

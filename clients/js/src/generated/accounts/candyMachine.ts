@@ -18,13 +18,13 @@ import {
   deserializeAccount,
   gpaBuilder,
   publicKey as toPublicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   array,
   publicKey as publicKeySerializer,
   u64,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import {
   CandyMachineAccountData,
   getCandyMachineAccountDataSerializer,
@@ -96,7 +96,7 @@ export function getCandyMachineGpaBuilder(
   context: Pick<Context, 'rpc' | 'programs'>
 ) {
   const programId = context.programs.getPublicKey(
-    'mplCoreCandyMachineCore',
+    'tplCoreCandyMachineCore',
     'CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J'
   );
   return gpaBuilder(context, programId)

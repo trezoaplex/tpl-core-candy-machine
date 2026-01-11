@@ -1,10 +1,10 @@
 use super::*;
 
-use solana_program::{program::invoke, system_instruction};
+use trezoa_program::{program::invoke, system_instruction};
 
 use crate::{errors::CandyGuardError, state::GuardType, utils::assert_keys_equal};
 
-/// Guard that charges an amount in SOL (lamports) for the mint.
+/// Guard that charges an amount in TRZ (lamports) for the mint.
 ///
 /// List of accounts required:
 ///
@@ -15,7 +15,7 @@ pub struct SolFixedFee {
     pub destination: Pubkey,
 }
 
-impl Guard for SolFixedFee {
+itpl Guard for SolFixedFee {
     fn size() -> usize {
         8    // lamports
         + 32 // fee destination
@@ -26,7 +26,7 @@ impl Guard for SolFixedFee {
     }
 }
 
-impl Condition for SolFixedFee {
+itpl Condition for SolFixedFee {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -48,7 +48,7 @@ impl Condition for SolFixedFee {
                 self.lamports,
                 ctx.accounts.payer.lamports(),
             );
-            return err!(CandyGuardError::NotEnoughSOL);
+            return err!(CandyGuardError::NotEnoughTRZ);
         }
 
         Ok(())

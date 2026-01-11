@@ -1,4 +1,4 @@
-use mpl_core::instructions::TransferV1CpiBuilder;
+use tpl_core::instructions::TransferV1CpiBuilder;
 
 use super::*;
 use crate::{state::GuardType, utils::assert_keys_equal};
@@ -18,7 +18,7 @@ pub struct AssetPayment {
     pub destination: Pubkey,
 }
 
-impl Guard for AssetPayment {
+itpl Guard for AssetPayment {
     fn size() -> usize {
         32   // required_collection
         + 32 // destination
@@ -29,7 +29,7 @@ impl Guard for AssetPayment {
     }
 }
 
-impl Condition for AssetPayment {
+itpl Condition for AssetPayment {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -70,7 +70,7 @@ impl Condition for AssetPayment {
         let collection_info = try_get_account_info(ctx.accounts.remaining, index + 1)?;
         let destination_info = try_get_account_info(ctx.accounts.remaining, index + 2)?;
 
-        let mut transfer_cpi = TransferV1CpiBuilder::new(&ctx.accounts.mpl_core_program);
+        let mut transfer_cpi = TransferV1CpiBuilder::new(&ctx.accounts.tpl_core_program);
 
         transfer_cpi
             .asset(asset_info)

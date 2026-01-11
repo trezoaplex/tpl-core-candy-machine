@@ -1,6 +1,6 @@
 use super::*;
 
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::{Metadata, TokenRecord},
     instructions::BurnV1CpiBuilder,
     types::TokenStandard,
@@ -17,7 +17,7 @@ use crate::{state::GuardType, utils::assert_keys_equal};
 ///   2. `[writeable]` Master Edition account of the NFT.
 ///   3. `[writeable]` Mint account of the NFT.
 ///   4. `[writeable]` Collection metadata account of the NFT.
-///   5. `[]` SPL token program.
+///   5. `[]` TPL token program.
 ///   6. `[]` Token Metadata program.
 ///   7. `[writeable]` Token Record of the NFT (pNFT).
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, Debug)]
@@ -25,7 +25,7 @@ pub struct NftBurn {
     pub required_collection: Pubkey,
 }
 
-impl Guard for NftBurn {
+itpl Guard for NftBurn {
     fn size() -> usize {
         32 // required_collection
     }
@@ -35,7 +35,7 @@ impl Guard for NftBurn {
     }
 }
 
-impl Condition for NftBurn {
+itpl Condition for NftBurn {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -59,15 +59,15 @@ impl Condition for NftBurn {
         let nft_mint_account = try_get_account_info(ctx.accounts.remaining, index + 3)?;
         let _nft_mint_collection_metadata =
             try_get_account_info(ctx.accounts.remaining, index + 4)?;
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, index + 5)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, index + 5)?;
         let token_metadata_program = try_get_account_info(ctx.accounts.remaining, index + 6)?;
         ctx.account_cursor += 5;
 
         let metadata: Metadata = Metadata::try_from(nft_metadata)?;
         // validates the account information
-        assert_keys_equal(nft_metadata.owner, &mpl_token_metadata::ID)?;
-        assert_keys_equal(spl_token_program.key, &spl_token::ID)?;
-        assert_keys_equal(token_metadata_program.key, &mpl_token_metadata::ID)?;
+        assert_keys_equal(nft_metadata.owner, &tpl_token_metadata::ID)?;
+        assert_keys_equal(tpl_token_program.key, &tpl_token::ID)?;
+        assert_keys_equal(token_metadata_program.key, &tpl_token_metadata::ID)?;
         assert_keys_equal(&metadata.mint, nft_mint_account.key)?;
 
         if matches!(
@@ -100,10 +100,10 @@ impl Condition for NftBurn {
         let nft_edition = try_get_account_info(ctx.accounts.remaining, index + 2)?;
         let nft_mint_account = try_get_account_info(ctx.accounts.remaining, index + 3)?;
         let nft_mint_collection_metadata = try_get_account_info(ctx.accounts.remaining, index + 4)?;
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, index + 5)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, index + 5)?;
         let token_metadata_program = try_get_account_info(ctx.accounts.remaining, index + 6)?;
 
-        let spl_token_info = spl_token_program.to_account_info();
+        let tpl_token_info = tpl_token_program.to_account_info();
         let token_metadata_info = token_metadata_program.to_account_info();
 
         let metadata: Metadata = Metadata::try_from(nft_metadata)?;
@@ -117,7 +117,7 @@ impl Condition for NftBurn {
             .collection_metadata(Some(nft_mint_collection_metadata))
             .system_program(&ctx.accounts.system_program)
             .sysvar_instructions(&ctx.accounts.sysvar_instructions)
-            .spl_token_program(&spl_token_info)
+            .tpl_token_program(&tpl_token_info)
             .amount(1);
 
         if matches!(

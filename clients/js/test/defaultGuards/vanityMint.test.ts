@@ -1,10 +1,10 @@
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
   sol,
   some,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import { mintV1 } from '../../src';
 import {
@@ -22,7 +22,7 @@ test('it can mint an asset that starts with a specific pattern', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       vanityMint: some({ regex: `^${mint.publicKey.toString().slice(0, 5)}` }),
     },
@@ -51,7 +51,7 @@ test('it cannot mint an asset that does not start with a specific pattern', asyn
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       vanityMint: some({ regex: `^OOOO` }),
     },
@@ -80,7 +80,7 @@ test('it can mint an asset that ends with a specific pattern', async (t) => {
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       vanityMint: some({ regex: `${mint.publicKey.toString().slice(-4)}$` }),
     },
@@ -109,7 +109,7 @@ test('it cannot mint an asset that does not end with a specific pattern', async 
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       vanityMint: some({ regex: `OOOO$` }),
     },
@@ -138,7 +138,7 @@ test('it can mint an asset that exactly matches a specific pattern', async (t) =
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       vanityMint: some({ regex: `^${mint.publicKey.toString()}$` }),
     },
@@ -167,7 +167,7 @@ test('it cannot mint an asset that does not exactly match a specific pattern', a
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       vanityMint: some({ regex: `^${mint.publicKey.toString().slice(1)}$` }),
     },
@@ -195,7 +195,7 @@ test('it charges a bot tax when trying to mint an asset that starts with a speci
   const collection = (await createCollection(umi)).publicKey;
   const { publicKey: candyMachine } = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: some({ lamports: sol(0.01), lastInstruction: true }),
       // O is not valid in bs58, so this will always fail.

@@ -1,6 +1,6 @@
 use super::*;
 
-use mpl_core::instructions::BurnV1CpiBuilder;
+use tpl_core::instructions::BurnV1CpiBuilder;
 
 use crate::{state::GuardType, utils::assert_keys_equal};
 
@@ -15,7 +15,7 @@ pub struct AssetBurn {
     pub required_collection: Pubkey,
 }
 
-impl Guard for AssetBurn {
+itpl Guard for AssetBurn {
     fn size() -> usize {
         32 // required_collection
     }
@@ -25,7 +25,7 @@ impl Guard for AssetBurn {
     }
 }
 
-impl Condition for AssetBurn {
+itpl Condition for AssetBurn {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -61,7 +61,7 @@ impl Condition for AssetBurn {
         let asset_info = try_get_account_info(ctx.accounts.remaining, index)?;
         let collection_info = try_get_account_info(ctx.accounts.remaining, index + 1)?;
 
-        let mut burn_cpi = BurnV1CpiBuilder::new(&ctx.accounts.mpl_core_program);
+        let mut burn_cpi = BurnV1CpiBuilder::new(&ctx.accounts.tpl_core_program);
 
         burn_cpi
             .asset(asset_info)

@@ -1,7 +1,7 @@
-import { getSplSystemProgramId } from '@metaplex-foundation/mpl-toolbox';
-import { PublicKey, Signer } from '@metaplex-foundation/umi';
-import { tuple, u64 } from '@metaplex-foundation/umi/serializers';
-import { getMplCoreProgramId } from '@metaplex-foundation/mpl-core';
+import { getSplSystemProgramId } from '@trezoaplex-foundation/tpl-toolbox';
+import { PublicKey, Signer } from '@trezoaplex-foundation/umi';
+import { tuple, u64 } from '@trezoaplex-foundation/umi/serializers';
+import { getMplCoreProgramId } from '@trezoaplex-foundation/tpl-core';
 import { UnrecognizePathForRouteInstructionError } from '../errors';
 import {
   FreezeInstruction,
@@ -15,7 +15,7 @@ import { GuardManifest, GuardRemainingAccount, RouteParser } from '../guards';
 
 /**
  * The freezeSolPayment guard allows minting frozen NFTs by charging
- * the payer an amount in SOL. Frozen NFTs cannot be transferred
+ * the payer an amount in TRZ. Frozen NFTs cannot be transferred
  * or listed on any marketplaces until thawed.
  *
  * The funds are transferred to a freeze escrow until all NFTs are thaw,

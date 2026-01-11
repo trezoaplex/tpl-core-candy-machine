@@ -5,7 +5,7 @@ import {
   none,
   publicKey,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import { DefaultGuardSetMintArgs } from './defaultGuards';
 import {
   MintV1InstructionAccounts,
@@ -46,7 +46,7 @@ export function mintV1<MA extends GuardSetMintArgs = DefaultGuardSetMintArgs>(
   const { mintArgs = {}, group = none(), ...rest } = input;
 
   // Parsing mint data.
-  const program = context.programs.get<CandyGuardProgram>('mplCoreCandyGuard');
+  const program = context.programs.get<CandyGuardProgram>('tplCoreCandyGuard');
   const candyMachine = publicKey(input.candyMachine, false);
   const mintContext: MintContext = {
     minter: input.minter ?? context.identity,

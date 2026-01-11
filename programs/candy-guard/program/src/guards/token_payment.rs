@@ -4,18 +4,18 @@ use crate::{
     errors::CandyGuardError,
     state::GuardType,
     utils::{
-        assert_initialized, assert_is_token_account, assert_keys_equal, spl_token_transfer,
+        assert_initialized, assert_is_token_account, assert_keys_equal, tpl_token_transfer,
         TokenTransferParams,
     },
 };
 
-/// Guard that charges an amount in a specified spl-token as payment for the mint.
+/// Guard that charges an amount in a specified tpl-token as payment for the mint.
 ///
 /// List of accounts required:
 ///
 ///   0. `[writable]` Token account holding the required amount.
 ///   1. `[writable]` Address of the ATA to receive the tokens.
-///   2. `[]` SPL token program.
+///   2. `[]` TPL token program.
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, Debug)]
 pub struct TokenPayment {
     pub amount: u64,
@@ -23,7 +23,7 @@ pub struct TokenPayment {
     pub destination_ata: Pubkey,
 }
 
-impl Guard for TokenPayment {
+itpl Guard for TokenPayment {
     fn size() -> usize {
         8    // amount
         + 32 // token mint
@@ -35,7 +35,7 @@ impl Guard for TokenPayment {
     }
 }
 
-impl Condition for TokenPayment {
+itpl Condition for TokenPayment {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -47,13 +47,13 @@ impl Condition for TokenPayment {
         let token_account_info = try_get_account_info(ctx.accounts.remaining, token_account_index)?;
         let destination_ata =
             try_get_account_info(ctx.accounts.remaining, token_account_index + 1)?;
-        let spl_token_program =
+        let tpl_token_program =
             try_get_account_info(ctx.accounts.remaining, token_account_index + 2)?;
         ctx.account_cursor += 3;
 
         assert_keys_equal(destination_ata.key, &self.destination_ata)?;
-        assert_keys_equal(spl_token_program.key, &spl_token::ID)?;
-        let ata_account: spl_token::state::Account = assert_initialized(destination_ata)?;
+        assert_keys_equal(tpl_token_program.key, &tpl_token::ID)?;
+        let ata_account: tpl_token::state::Account = assert_initialized(destination_ata)?;
         assert_keys_equal(&ata_account.mint, &self.mint)?;
 
         let token_account =
@@ -79,14 +79,14 @@ impl Condition for TokenPayment {
         // the accounts have already been validated
         let token_account_info = try_get_account_info(ctx.accounts.remaining, index)?;
         let destination_ata = try_get_account_info(ctx.accounts.remaining, index + 1)?;
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, index + 2)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, index + 2)?;
 
-        spl_token_transfer(TokenTransferParams {
+        tpl_token_transfer(TokenTransferParams {
             source: token_account_info.to_account_info(),
             destination: destination_ata.to_account_info(),
             authority: ctx.accounts.minter.to_account_info(),
             authority_signer_seeds: &[],
-            token_program: spl_token_program.to_account_info(),
+            token_program: tpl_token_program.to_account_info(),
             amount: self.amount,
         })?;
 

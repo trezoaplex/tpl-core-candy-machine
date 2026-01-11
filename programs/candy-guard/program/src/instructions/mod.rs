@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
 pub use initialize::*;
 pub use mint_v1::*;
-use mpl_core_candy_machine_core::CandyMachine;
+use tpl_core_candy_machine_core::CandyMachine;
 pub use route::*;
 pub use set_authority::*;
 pub use unwrap::*;
@@ -31,7 +31,7 @@ pub(crate) struct MintAccounts<'b, 'c, 'info> {
     pub(crate) asset: AccountInfo<'info>,
     pub(crate) collection: AccountInfo<'info>,
     pub(crate) _candy_machine_program: AccountInfo<'info>,
-    pub(crate) mpl_core_program: AccountInfo<'info>,
+    pub(crate) tpl_core_program: AccountInfo<'info>,
     pub(crate) system_program: AccountInfo<'info>,
     pub(crate) sysvar_instructions: AccountInfo<'info>,
     pub(crate) recent_slothashes: AccountInfo<'info>,
@@ -41,16 +41,16 @@ pub(crate) struct MintAccounts<'b, 'c, 'info> {
 #[derive(Debug, Clone)]
 pub struct Token;
 
-impl anchor_lang::Id for Token {
+itpl anchor_lang::Id for Token {
     fn id() -> Pubkey {
-        spl_token::ID
+        tpl_token::ID
     }
 }
 
 #[derive(Debug, Clone)]
 pub struct AssociatedToken;
 
-impl anchor_lang::Id for AssociatedToken {
+itpl anchor_lang::Id for AssociatedToken {
     fn id() -> Pubkey {
         spl_associated_token_account::ID
     }

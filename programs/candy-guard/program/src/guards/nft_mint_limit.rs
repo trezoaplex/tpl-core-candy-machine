@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
-use mpl_token_metadata::accounts::Metadata;
-use solana_program::{program::invoke_signed, system_instruction};
+use tpl_token_metadata::accounts::Metadata;
+use trezoa_program::{program::invoke_signed, system_instruction};
 
 use super::*;
 use crate::{
@@ -28,7 +28,7 @@ pub struct NftMintLimit {
     pub required_collection: Pubkey,
 }
 
-impl Guard for NftMintLimit {
+itpl Guard for NftMintLimit {
     fn size() -> usize {
         1    // id
         + 2  // limit
@@ -62,7 +62,7 @@ impl Guard for NftMintLimit {
     }
 }
 
-impl Condition for NftMintLimit {
+itpl Condition for NftMintLimit {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -192,7 +192,7 @@ pub struct NftMintCounter {
     pub count: u16,
 }
 
-impl NftMintCounter {
+itpl NftMintCounter {
     /// Prefix used as seed.
     pub const PREFIX_SEED: &'static [u8] = b"nft_mint_limit";
 }

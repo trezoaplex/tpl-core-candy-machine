@@ -1,5 +1,5 @@
 [registry]
-url = "https://anchor.projectserum.com"
+url = "https://trezoa.projectserum.com"
 
 [provider]
 cluster = "devnet"

@@ -1,9 +1,9 @@
 [package]
-name = "mpl-core-candy-machine-core"
+name = "tpl-core-candy-machine-core"
 version = "0.2.1"
 description = "NFT Candy Machine Core: programmatic and trustless NFT drops."
-authors = ["Metaplex Developers <dev@metaplex.com>"]
-repository = "https://github.com/metaplex-foundation/mpl-candy-machine-asset"
+authors = ["Trezoaplex Developers <dev@trezoaplex.com>"]
+repository = "https://github.com/trezoaplex-foundation/tpl-candy-machine-asset"
 license-file = "../../../LICENSE"
 edition = "2021"
 readme = "../README.md"
@@ -17,11 +17,11 @@ cpi = ["no-entrypoint"]
 default = []
 
 [dependencies]
-anchor-lang = "0.30.1"
+trezoa-lang = "0.30.1"
 arrayref = "0.3.6"
-mpl-token-metadata = "3.2.1"
-mpl-utils = { version = "0.3", default-features = false }
-mpl-core = { version = "0.8.0" }
-solana-program = "1.18.26"
-spl-associated-token-account = { version = ">= 1.1.3, < 3.0", features = ["no-entrypoint"] }
-spl-token = { version = ">= 3.5.0, < 5.0", features = ["no-entrypoint"] }
+tpl-token-metadata = "3.2.1"
+tpl-utils = { version = "0.3", default-features = false }
+tpl-core = { version = "0.8.0" }
+trezoa-program = "1.18.26"
+tpl-associated-token-account = { version = ">= 1.1.3, < 3.0", features = ["no-entrypoint"] }
+tpl-token = { version = ">= 3.5.0, < 5.0", features = ["no-entrypoint"] }

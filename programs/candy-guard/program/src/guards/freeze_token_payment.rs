@@ -1,7 +1,7 @@
 use super::{freeze_sol_payment::freeze_nft, *};
 
 use anchor_lang::AccountsClose;
-use solana_program::{
+use trezoa_program::{
     program::{invoke, invoke_signed},
     program_pack::Pack,
     system_instruction, system_program,
@@ -9,7 +9,7 @@ use solana_program::{
 use spl_associated_token_account::{
     get_associated_token_address, instruction::create_associated_token_account,
 };
-use spl_token::{instruction::close_account, state::Account as TokenAccount};
+use tpl_token::{instruction::close_account, state::Account as TokenAccount};
 
 use crate::{
     errors::CandyGuardError,
@@ -18,11 +18,11 @@ use crate::{
     state::GuardType,
     utils::{
         assert_initialized, assert_is_ata, assert_keys_equal, assert_owned_by, cmp_pubkeys,
-        spl_token_transfer, TokenTransferParams,
+        tpl_token_transfer, TokenTransferParams,
     },
 };
 
-/// Guard that charges an amount in a specified spl-token as payment for the mint with a freeze period.
+/// Guard that charges an amount in a specified tpl-token as payment for the mint with a freeze period.
 ///
 /// List of accounts required:
 ///
@@ -31,7 +31,7 @@ use crate::{
 ///   1. `[writable]` Token account holding the required amount.
 ///   2. `[writable]` Associate token account of the Freeze PDA (seeds `[freeze PDA
 ///                   pubkey, token program pubkey, nft mint pubkey]`).
-///   3. `[]` SPL Token program.
+///   3. `[]` TPL Token program.
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, Debug)]
 pub struct FreezeTokenPayment {
     pub amount: u64,
@@ -39,7 +39,7 @@ pub struct FreezeTokenPayment {
     pub destination_ata: Pubkey,
 }
 
-impl Guard for FreezeTokenPayment {
+itpl Guard for FreezeTokenPayment {
     fn size() -> usize {
         8    // amount
         + 32 // token mint
@@ -116,10 +116,10 @@ impl Guard for FreezeTokenPayment {
                 let freeze_ata = try_get_account_info(ctx.remaining_accounts, 3)?;
                 let token_mint = try_get_account_info(ctx.remaining_accounts, 4)?;
                 assert_keys_equal(token_mint.key, &mint)?;
-                // spl token program
+                // tpl token program
                 let token_program = try_get_account_info(ctx.remaining_accounts, 5)?;
-                assert_keys_equal(token_program.key, &spl_token::ID)?;
-                // spl associated token program
+                assert_keys_equal(token_program.key, &tpl_token::ID)?;
+                // tpl associated token program
                 let associate_token_program = try_get_account_info(ctx.remaining_accounts, 6)?;
                 assert_keys_equal(
                     associate_token_program.key,
@@ -128,7 +128,7 @@ impl Guard for FreezeTokenPayment {
 
                 let destination_ata = try_get_account_info(ctx.remaining_accounts, 7)?;
                 assert_keys_equal(destination_ata.key, &destination)?;
-                let ata_account: spl_token::state::Account = assert_initialized(destination_ata)?;
+                let ata_account: tpl_token::state::Account = assert_initialized(destination_ata)?;
                 assert_keys_equal(&ata_account.mint, &mint)?;
 
                 assert_keys_equal(
@@ -141,7 +141,7 @@ impl Guard for FreezeTokenPayment {
                         ctx.accounts.payer.key,
                         freeze_pda.key,
                         token_mint.key,
-                        &spl_token::ID,
+                        &tpl_token::ID,
                     ),
                     &[
                         ctx.accounts.payer.to_account_info(),
@@ -162,7 +162,7 @@ impl Guard for FreezeTokenPayment {
             //                   destination_ata pubkey, candy guard pubkey, candy machine pubkey]`).
             //   1. `[writable]` Mint account for the Asset.
             //   2. `[writable]` Collection address of the Asset.
-            //   3. `[]` mpl-core program ID.
+            //   3. `[]` tpl-core program ID.
             //   4. `[]` System program.
             FreezeInstruction::Thaw => {
                 msg!("Instruction: Thaw (FreezeTokenPayment guard)");
@@ -189,7 +189,7 @@ impl Guard for FreezeTokenPayment {
     }
 }
 
-impl Condition for FreezeTokenPayment {
+itpl Condition for FreezeTokenPayment {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -224,8 +224,8 @@ impl Condition for FreezeTokenPayment {
         let destination_ata = try_get_account_info(ctx.accounts.remaining, index + 2)?;
         assert_is_ata(destination_ata, &freeze_pda.key(), &self.mint)?;
 
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, index + 3)?;
-        assert_keys_equal(spl_token_program.key, &spl_token::ID)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, index + 3)?;
+        assert_keys_equal(tpl_token_program.key, &tpl_token::ID)?;
         ctx.account_cursor += 3;
 
         let token_account =
@@ -241,7 +241,7 @@ impl Condition for FreezeTokenPayment {
                 FREEZE_SOL_FEE,
                 ctx.accounts.payer.lamports(),
             );
-            return err!(CandyGuardError::NotEnoughSOL);
+            return err!(CandyGuardError::NotEnoughTRZ);
         }
 
         ctx.indices.insert("freeze_token_payment", index);
@@ -260,14 +260,14 @@ impl Condition for FreezeTokenPayment {
         let freeze_pda = try_get_account_info(ctx.accounts.remaining, index)?;
         let token_account_info = try_get_account_info(ctx.accounts.remaining, index + 1)?;
         let destination_ata = try_get_account_info(ctx.accounts.remaining, index + 2)?;
-        let spl_token_program = try_get_account_info(ctx.accounts.remaining, index + 3)?;
+        let tpl_token_program = try_get_account_info(ctx.accounts.remaining, index + 3)?;
 
-        spl_token_transfer(TokenTransferParams {
+        tpl_token_transfer(TokenTransferParams {
             source: token_account_info.to_account_info(),
             destination: destination_ata.to_account_info(),
             authority: ctx.accounts.minter.to_account_info(),
             authority_signer_seeds: &[],
-            token_program: spl_token_program.to_account_info(),
+            token_program: tpl_token_program.to_account_info(),
             amount: self.amount,
         })?;
 
@@ -349,7 +349,7 @@ where
     }
 
     let freeze_ata = try_get_account_info(ctx.remaining_accounts, 2)?;
-    assert_owned_by(freeze_ata, &spl_token::ID)?;
+    assert_owned_by(freeze_ata, &tpl_token::ID)?;
     let freeze_ata_account = TokenAccount::unpack(&freeze_ata.try_borrow_data()?)?;
     assert_keys_equal(&freeze_ata_account.owner, freeze_pda.key)?;
 
@@ -369,7 +369,7 @@ where
         &[bump],
     ];
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: freeze_ata.to_account_info(),
         destination: destination_ata_account.to_account_info(),
         authority: freeze_pda.to_account_info(),

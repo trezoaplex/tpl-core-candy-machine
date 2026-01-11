@@ -14,14 +14,14 @@ import {
   TransactionBuilder,
   publicKey,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
   mapSerializer,
   struct,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { findCandyMachineAuthorityPda } from '../../hooked';
 import {
   ResolvedAccount,
@@ -69,7 +69,7 @@ export type SetCollectionInstructionAccounts = {
    *
    */
 
-  mplCoreProgram?: PublicKey | Pda;
+  tplCoreProgram?: PublicKey | Pda;
   /** System program. */
   systemProgram?: PublicKey | Pda;
   /**
@@ -115,7 +115,7 @@ export function setCollection(
 ): TransactionBuilder {
   // Program ID.
   const programId = context.programs.getPublicKey(
-    'mplCoreCandyMachineCore',
+    'tplCoreCandyMachineCore',
     'CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J'
   );
 
@@ -149,10 +149,10 @@ export function setCollection(
       isWritable: true,
       value: input.newCollection ?? null,
     },
-    mplCoreProgram: {
+    tplCoreProgram: {
       index: 8,
       isWritable: false,
-      value: input.mplCoreProgram ?? null,
+      value: input.tplCoreProgram ?? null,
     },
     systemProgram: {
       index: 9,
@@ -179,12 +179,12 @@ export function setCollection(
   if (!resolvedAccounts.payer.value) {
     resolvedAccounts.payer.value = context.payer;
   }
-  if (!resolvedAccounts.mplCoreProgram.value) {
-    resolvedAccounts.mplCoreProgram.value = context.programs.getPublicKey(
-      'mplCore',
+  if (!resolvedAccounts.tplCoreProgram.value) {
+    resolvedAccounts.tplCoreProgram.value = context.programs.getPublicKey(
+      'tplCore',
       'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d'
     );
-    resolvedAccounts.mplCoreProgram.isWritable = false;
+    resolvedAccounts.tplCoreProgram.isWritable = false;
   }
   if (!resolvedAccounts.systemProgram.value) {
     resolvedAccounts.systemProgram.value = context.programs.getPublicKey(

@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use solana_program::{program::invoke_signed, system_instruction};
+use trezoa_program::{program::invoke_signed, system_instruction};
 
 use super::*;
 use crate::{
@@ -26,7 +26,7 @@ pub struct AssetMintLimit {
     pub required_collection: Pubkey,
 }
 
-impl Guard for AssetMintLimit {
+itpl Guard for AssetMintLimit {
     fn size() -> usize {
         1    // id
         + 2  // limit
@@ -60,7 +60,7 @@ impl Guard for AssetMintLimit {
     }
 }
 
-impl Condition for AssetMintLimit {
+itpl Condition for AssetMintLimit {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -187,7 +187,7 @@ pub struct AssetMintCounter {
     pub count: u16,
 }
 
-impl AssetMintCounter {
+itpl AssetMintCounter {
     /// Prefix used as seed.
     pub const PREFIX_SEED: &'static [u8] = b"asset_mint_limit";
 }

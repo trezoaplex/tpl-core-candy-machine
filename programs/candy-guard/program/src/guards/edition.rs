@@ -1,6 +1,6 @@
 use super::*;
 
-use mpl_core::types::Plugin;
+use tpl_core::types::Plugin;
 
 use crate::{errors::CandyGuardError, state::GuardType};
 
@@ -10,7 +10,7 @@ pub struct Edition {
     pub edition_start_offset: u32,
 }
 
-impl Guard for Edition {
+itpl Guard for Edition {
     fn size() -> usize {
         4 // edition_start_offset
     }
@@ -20,7 +20,7 @@ impl Guard for Edition {
     }
 }
 
-impl Condition for Edition {
+itpl Condition for Edition {
     fn validate<'info>(
         &self,
         _ctx: &mut EvaluationContext,
@@ -44,7 +44,7 @@ impl Condition for Edition {
             .map_err(|_| CandyGuardError::NumericalOverflowError)?;
 
         ctx.plugins.push(PluginAuthorityPair {
-            plugin: Plugin::Edition(mpl_core::types::Edition {
+            plugin: Plugin::Edition(tpl_core::types::Edition {
                 number: current
                     .checked_add(1)
                     .ok_or(CandyGuardError::NumericalOverflowError)

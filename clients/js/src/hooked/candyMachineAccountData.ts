@@ -1,4 +1,4 @@
-import { isNone } from '@metaplex-foundation/umi';
+import { isNone } from '@trezoaplex-foundation/umi';
 import {
   array,
   bitArray,
@@ -7,7 +7,7 @@ import {
   string,
   struct,
   u32,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { CANDY_MACHINE_HIDDEN_SECTION } from '../constants';
 import {
   CandyMachineAccountData as BaseCandyMachineAccountData,

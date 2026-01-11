@@ -7,7 +7,7 @@ import { GuardManifest, noopParser } from '../guards';
 
 /**
  * The solFixedFee guard is used to charge an
- * amount in SOL for the minted NFT as a fee.
+ * amount in TRZ for the minted NFT as a fee.
  */
 export const solFixedFeeGuardManifest: GuardManifest<
   SolFixedFeeArgs,

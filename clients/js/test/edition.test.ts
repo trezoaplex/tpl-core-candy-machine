@@ -1,13 +1,13 @@
 /* eslint-disable no-await-in-loop */
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
   isEqualToAmount,
   none,
   sol,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
-import { generateSignerWithSol } from '@metaplex-foundation/umi-bundle-tests';
+} from '@trezoaplex-foundation/umi';
+import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
 import test from 'ava';
 import { CandyMachine, fetchCandyMachine, mintV1 } from '../src';
 import {
@@ -26,7 +26,7 @@ test('it can mint edition from a candy guard with guards', async (t) => {
   const destination = generateSigner(umi).publicKey;
   const candyMachineSigner = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: { lamports: sol(0.01), lastInstruction: true },
       solPayment: { lamports: sol(2), destination },
@@ -79,7 +79,7 @@ test('it can mint edition from a candy guard with groups', async (t) => {
   const destination = generateSigner(umi).publicKey;
   const candyMachineSigner = await createV2(umi, {
     collection,
-    configLines: [{ name: 'Degen #1', uri: 'https://example.com/degen/1' }],
+    configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
       botTax: { lamports: sol(0.01), lastInstruction: true },
       solPayment: { lamports: sol(2), destination },
@@ -120,11 +120,11 @@ test('it can mint many editions from a candy machine with guard in order', async
   const candyMachineSigner = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
     ],
     guards: {
       botTax: { lamports: sol(0.01), lastInstruction: true },
@@ -165,11 +165,11 @@ test('it can mint many editions from a candy machine with guard starting from of
   const candyMachineSigner = await createV2(umi, {
     collection,
     configLines: [
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
-      { name: 'Degen #1', uri: 'https://example.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
+      { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
     ],
     guards: {
       botTax: { lamports: sol(0.01), lastInstruction: true },
@@ -213,7 +213,7 @@ test('it can mint edition from a candy machine using hidden settings', async (t)
     configLineSettings: none(),
     hiddenSettings: {
       name: 'Degen #$ID+1$',
-      uri: 'https://example.com/degen/$ID+1$',
+      uri: 'https://exatple.com/degen/$ID+1$',
       hash: new Uint8Array(32),
     },
     guards: {
@@ -242,7 +242,7 @@ test('it can mint edition from a candy machine using hidden settings', async (t)
       mint,
       owner: minter,
       name: `Degen #${i}`,
-      uri: `https://example.com/degen/${i}`,
+      uri: `https://exatple.com/degen/${i}`,
       edition: i,
     });
   }
@@ -258,7 +258,7 @@ test('it overflows when trying to mint editions out of bounds', async (t) => {
     configLineSettings: none(),
     hiddenSettings: {
       name: 'Degen #$ID+1$',
-      uri: 'https://example.com/degen/$ID+1$',
+      uri: 'https://exatple.com/degen/$ID+1$',
       hash: new Uint8Array(32),
     },
     guards: {

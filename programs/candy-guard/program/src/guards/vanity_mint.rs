@@ -12,7 +12,7 @@ pub struct VanityMint {
     pub regex: String,
 }
 
-impl Guard for VanityMint {
+itpl Guard for VanityMint {
     fn size() -> usize {
         4 + // String prefix
         100 // MAXIMUM_LENGTH
@@ -43,7 +43,7 @@ impl Guard for VanityMint {
     }
 }
 
-impl Condition for VanityMint {
+itpl Condition for VanityMint {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,

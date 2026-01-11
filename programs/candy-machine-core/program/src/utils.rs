@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
 use arrayref::array_ref;
-use mpl_core::{
+use tpl_core::{
     accounts::BaseCollectionV1,
     fetch_plugin,
     instructions::{
@@ -9,7 +9,7 @@ use mpl_core::{
     },
     types::{Plugin, PluginAuthority, PluginType, UpdateDelegate},
 };
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::Metadata,
     instructions::{
         ApproveCollectionAuthorityCpiBuilder, DelegateCollectionV1CpiBuilder,
@@ -17,7 +17,7 @@ use mpl_token_metadata::{
     },
     types::TokenStandard,
 };
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo,
     program_memory::sol_memcmp,
     program_pack::{IsInitialized, Pack},
@@ -31,21 +31,21 @@ use crate::{
     CandyError,
 };
 
-/// Anchor wrapper for Token program.
+/// Trezoa wrapper for Token program.
 #[derive(Debug, Clone)]
 pub struct Token;
 
-impl anchor_lang::Id for Token {
+itpl anchor_lang::Id for Token {
     fn id() -> Pubkey {
-        spl_token::id()
+        tpl_token::id()
     }
 }
 
-/// Anchor wrapper for Associated Token program.
+/// Trezoa wrapper for Associated Token program.
 #[derive(Debug, Clone)]
 pub struct AssociatedToken;
 
-impl anchor_lang::Id for AssociatedToken {
+itpl anchor_lang::Id for AssociatedToken {
     fn id() -> Pubkey {
         spl_associated_token_account::id()
     }
@@ -147,7 +147,7 @@ pub struct ApproveAssetDelegateHelperAccounts<'info> {
     /// CHECK: account checked in CPI
     pub sysvar_instructions: AccountInfo<'info>,
     /// CHECK: account checked in CPI
-    pub mpl_core_program: AccountInfo<'info>,
+    pub tpl_core_program: AccountInfo<'info>,
 }
 
 pub struct RevokeAssetDelegateHelperAccounts<'info> {
@@ -162,7 +162,7 @@ pub struct RevokeAssetDelegateHelperAccounts<'info> {
     /// CHECK: account checked in CPI
     pub sysvar_instructions: AccountInfo<'info>,
     /// CHECK: account checked in CPI
-    pub mpl_core_program: AccountInfo<'info>,
+    pub tpl_core_program: AccountInfo<'info>,
 }
 
 pub fn assert_initialized<T: Pack + IsInitialized>(account_info: &AccountInfo) -> Result<T> {
@@ -262,7 +262,7 @@ pub fn revoke_collection_authority_helper(
 ) -> Result<()> {
     if matches!(token_standard, Some(TokenStandard::ProgrammableNonFungible)) {
         // pNFTs do not have a "legacy" collection authority, so we do not try to revoke
-        // it. This would happen when the migration is completed and the candy machine
+        // it. This would happen when the migration is cotpleted and the candy machine
         // account version is still V1 - in any case, the "legacy" collection authority
         // is invalid since it does not apply to pNFTs and it will be replace by a
         // metadata delegate.
@@ -309,7 +309,7 @@ pub fn approve_asset_collection_delegate(
         PluginType::UpdateDelegate,
     );
     if maybe_update_plugin.is_err() {
-        AddCollectionPluginV1CpiBuilder::new(&accounts.mpl_core_program)
+        AddCollectionPluginV1CpiBuilder::new(&accounts.tpl_core_program)
             .collection(&accounts.collection)
             .authority(Some(&accounts.collection_update_authority))
             .plugin(Plugin::UpdateDelegate(UpdateDelegate {
@@ -334,7 +334,7 @@ pub fn approve_asset_collection_delegate(
         let mut new_auths = update_plugin.additional_delegates.clone();
         new_auths.push(accounts.authority_pda.key());
 
-        UpdateCollectionPluginV1CpiBuilder::new(&accounts.mpl_core_program)
+        UpdateCollectionPluginV1CpiBuilder::new(&accounts.tpl_core_program)
             .collection(&accounts.collection)
             .authority(Some(&accounts.collection_update_authority))
             .plugin(Plugin::UpdateDelegate(UpdateDelegate {
@@ -369,7 +369,7 @@ pub fn revoke_asset_collection_delegate(
     };
 
     if has_auth {
-        RevokeCollectionPluginAuthorityV1CpiBuilder::new(&accounts.mpl_core_program)
+        RevokeCollectionPluginAuthorityV1CpiBuilder::new(&accounts.tpl_core_program)
             .collection(&accounts.collection)
             .authority(Some(&accounts.authority_pda))
             .plugin_type(PluginType::UpdateDelegate)

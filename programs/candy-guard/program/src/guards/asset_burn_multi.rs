@@ -1,4 +1,4 @@
-use mpl_core::instructions::BurnV1CpiBuilder;
+use tpl_core::instructions::BurnV1CpiBuilder;
 
 use super::*;
 
@@ -16,7 +16,7 @@ pub struct AssetBurnMulti {
     pub num: u8,
 }
 
-impl Guard for AssetBurnMulti {
+itpl Guard for AssetBurnMulti {
     fn size() -> usize {
         32 // required_collection
         + 1 // num of assets to burn
@@ -27,7 +27,7 @@ impl Guard for AssetBurnMulti {
     }
 }
 
-impl Condition for AssetBurnMulti {
+itpl Condition for AssetBurnMulti {
     fn validate<'info>(
         &self,
         ctx: &mut EvaluationContext,
@@ -85,7 +85,7 @@ impl Condition for AssetBurnMulti {
         while i < usize::from(self.num) {
             *asset_account = try_get_account_info(ctx.accounts.remaining, index + i + 1)?;
 
-            BurnV1CpiBuilder::new(&ctx.accounts.mpl_core_program)
+            BurnV1CpiBuilder::new(&ctx.accounts.tpl_core_program)
                 .collection(Some(collection_account))
                 .asset(&asset_account)
                 .authority(Some(&ctx.accounts.minter))

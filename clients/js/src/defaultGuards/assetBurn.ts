@@ -1,4 +1,4 @@
-import { PublicKey } from '@metaplex-foundation/umi';
+import { PublicKey } from '@trezoaplex-foundation/umi';
 import { getAssetBurnSerializer, AssetBurn, AssetBurnArgs } from '../generated';
 import { GuardManifest, GuardRemainingAccount, noopParser } from '../guards';
 

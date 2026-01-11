@@ -17,7 +17,7 @@ import {
   none,
   publicKey,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
@@ -27,7 +27,7 @@ import {
   struct,
   u64,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { findCandyMachineAuthorityPda } from '../../hooked';
 import {
   ResolvedAccount,
@@ -84,7 +84,7 @@ export type InitializeCandyMachineInstructionAccounts = {
    *
    */
 
-  mplCoreProgram?: PublicKey | Pda;
+  tplCoreProgram?: PublicKey | Pda;
   /** System program. */
   systemProgram?: PublicKey | Pda;
   /**
@@ -169,7 +169,7 @@ export function initializeCandyMachine(
 ): TransactionBuilder {
   // Program ID.
   const programId = context.programs.getPublicKey(
-    'mplCoreCandyMachineCore',
+    'tplCoreCandyMachineCore',
     'CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J'
   );
 
@@ -193,10 +193,10 @@ export function initializeCandyMachine(
       isWritable: true,
       value: input.collectionUpdateAuthority ?? null,
     },
-    mplCoreProgram: {
+    tplCoreProgram: {
       index: 6,
       isWritable: false,
-      value: input.mplCoreProgram ?? null,
+      value: input.tplCoreProgram ?? null,
     },
     systemProgram: {
       index: 7,
@@ -226,12 +226,12 @@ export function initializeCandyMachine(
   if (!resolvedAccounts.payer.value) {
     resolvedAccounts.payer.value = context.payer;
   }
-  if (!resolvedAccounts.mplCoreProgram.value) {
-    resolvedAccounts.mplCoreProgram.value = context.programs.getPublicKey(
-      'mplCore',
+  if (!resolvedAccounts.tplCoreProgram.value) {
+    resolvedAccounts.tplCoreProgram.value = context.programs.getPublicKey(
+      'tplCore',
       'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d'
     );
-    resolvedAccounts.mplCoreProgram.isWritable = false;
+    resolvedAccounts.tplCoreProgram.isWritable = false;
   }
   if (!resolvedAccounts.systemProgram.value) {
     resolvedAccounts.systemProgram.value = context.programs.getPublicKey(

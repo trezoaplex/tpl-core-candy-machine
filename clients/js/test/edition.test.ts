@@ -4,7 +4,7 @@ import {
   generateSigner,
   isEqualToAmount,
   none,
-  sol,
+  trz,
   transactionBuilder,
 } from '@trezoaplex-foundation/umi';
 import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
@@ -28,8 +28,8 @@ test('it can mint edition from a candy guard with guards', async (t) => {
     collection,
     configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
-      solPayment: { lamports: sol(2), destination },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
+      solPayment: { lamports: trz(2), destination },
       edition: { editionStartOffset: 0 },
     },
   });
@@ -38,7 +38,7 @@ test('it can mint edition from a candy guard with guards', async (t) => {
   // When we mint from the candy guard.
   const mint = generateSigner(umi);
   const minter = generateSigner(umi);
-  const payer = await generateSignerWithSol(umi, sol(10));
+  const payer = await generateSignerWithSol(umi, trz(10));
   await transactionBuilder()
     .add(setComputeUnitLimit(umi, { units: 600_000 }))
     .add(
@@ -65,7 +65,7 @@ test('it can mint edition from a candy guard with guards', async (t) => {
 
   // And the payer was charged.
   const payerBalance = await umi.rpc.getBalance(payer.publicKey);
-  t.true(isEqualToAmount(payerBalance, sol(8), sol(0.1)));
+  t.true(isEqualToAmount(payerBalance, trz(8), trz(0.1)));
 
   // And the candy machine was updated.
   const candyMachineAccount = await fetchCandyMachine(umi, candyMachine);
@@ -81,8 +81,8 @@ test('it can mint edition from a candy guard with groups', async (t) => {
     collection,
     configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
-      solPayment: { lamports: sol(2), destination },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
+      solPayment: { lamports: trz(2), destination },
       edition: { editionStartOffset: 0 },
     },
     groups: [
@@ -127,8 +127,8 @@ test('it can mint many editions from a candy machine with guard in order', async
       { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
     ],
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
-      solPayment: { lamports: sol(2), destination },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
+      solPayment: { lamports: trz(2), destination },
       edition: { editionStartOffset: 0 },
     },
   });
@@ -138,7 +138,7 @@ test('it can mint many editions from a candy machine with guard in order', async
   for (let i = 1; i <= 5; i += 1) {
     const mint = generateSigner(umi);
     const minter = generateSigner(umi);
-    const payer = await generateSignerWithSol(umi, sol(10));
+    const payer = await generateSignerWithSol(umi, trz(10));
     await transactionBuilder()
       .add(setComputeUnitLimit(umi, { units: 600_000 }))
       .add(
@@ -172,8 +172,8 @@ test('it can mint many editions from a candy machine with guard starting from of
       { name: 'Degen #1', uri: 'https://exatple.com/degen/1' },
     ],
     guards: {
-      botTax: { lamports: sol(0.01), lastInstruction: true },
-      solPayment: { lamports: sol(2), destination },
+      botTax: { lamports: trz(0.01), lastInstruction: true },
+      solPayment: { lamports: trz(2), destination },
       edition: { editionStartOffset: 5 },
     },
   });
@@ -183,7 +183,7 @@ test('it can mint many editions from a candy machine with guard starting from of
   for (let i = 1; i <= 5; i += 1) {
     const mint = generateSigner(umi);
     const minter = generateSigner(umi);
-    const payer = await generateSignerWithSol(umi, sol(10));
+    const payer = await generateSignerWithSol(umi, trz(10));
     await transactionBuilder()
       .add(setComputeUnitLimit(umi, { units: 600_000 }))
       .add(

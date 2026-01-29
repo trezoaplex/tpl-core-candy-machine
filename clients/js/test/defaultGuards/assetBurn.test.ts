@@ -2,7 +2,7 @@ import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
   publicKey,
-  sol,
+  trz,
   some,
   transactionBuilder,
 } from '@trezoaplex-foundation/umi';
@@ -159,7 +159,7 @@ test('it charges a bot tax when trying to mint using the wrong Asset', async (t)
     collection,
     configLines: [{ name: 'Degen #1', uri: 'https://exatple.com/degen/1' }],
     guards: {
-      botTax: some({ lamports: sol(0.01), lastInstruction: true }),
+      botTax: some({ lamports: trz(0.01), lastInstruction: true }),
       assetBurn: some({ requiredCollection: requiredCollection.publicKey }),
     },
   });

@@ -2704,7 +2704,7 @@ packages:
       '@trezoa/codecs-numbers': 2.0.0-experimental.8618508
       '@trezoa/codecs-strings': 2.0.0-experimental.8618508(fastestsmallesttextencoderdecoder@1.0.22)
       '@trezoa/options': 2.0.0-experimental.8618508
-      '@trezoa/spl-type-length-value': 0.1.0
+      '@trezoa/tpl-type-length-value': 0.1.0
       '@trezoa/web3.js': 1.73.0
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
@@ -2728,7 +2728,7 @@ packages:
       - utf-8-validate
     dev: true
 
-  /@trezoa/spl-type-length-value@0.1.0:
+  /@trezoa/tpl-type-length-value@0.1.0:
     resolution: {integrity: sha512-JBMGB0oR4lPttOZ5XiUGyvylwLQjt1CPJa6qQ5oM+MBCndfjz2TKKkw0eATlLLcYmq1jBVsNlJ2cD6ns2GR7lA==}
     engines: {node: '>=16'}
     dependencies:

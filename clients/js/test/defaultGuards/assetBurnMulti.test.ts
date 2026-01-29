@@ -1,7 +1,7 @@
 import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   generateSigner,
-  sol,
+  trz,
   some,
   transactionBuilder,
 } from '@trezoaplex-foundation/umi';
@@ -107,7 +107,7 @@ test('it fails to mint if not enough assets are burned', async (t) => {
 
 test('if fails to mint if minter does not own the assets', async (t) => {
   const umi = await createUmi();
-  const minter = await generateSignerWithSol(umi, sol(1));
+  const minter = await generateSignerWithSol(umi, trz(1));
   const requiredCollection = (await createCollection(umi)).publicKey;
 
   const assets = await Promise.all(

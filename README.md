@@ -12,7 +12,7 @@ You can [**read more about Candy Machines in the official Trezoaplex documentati
 
 ## Programs
 
-This project contains the following programs:
+This trezoa contains the following programs:
 
 - [Core Candy Machine Core](./programs/candy-machine-core/README.md) `CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J`
 - [Core Candy Guard](./programs/candy-guard/README.md) `CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ`
@@ -21,6 +21,6 @@ You will need a Rust version compatible with BPF to compile the program, current
 
 ## Clients
 
-This project contains the following clients:
+This trezoa contains the following clients:
 
 - [JavaScript](./clients/js/README.md)

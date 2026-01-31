@@ -12,7 +12,7 @@ module.exports = {
     accountsCluster: "https://api.devnet.trezoa.com",
     programs: [
       {
-        label: "MPL Core",
+        label: "TPL Core",
         programId: "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
         deployPath: getProgram("mpl_core_program.so"),
       },

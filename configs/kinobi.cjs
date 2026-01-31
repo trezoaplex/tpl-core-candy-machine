@@ -162,7 +162,7 @@ kinobi.update(
       transformer: (node) => {
         return k.linkTypeNode(
           "pluginAuthorityPair", {
-          importFrom: "@trezoaplex-foundation/mpl-core",
+          importFrom: "@trezoaplex-foundation/tpl-core",
         });
       },
     },
